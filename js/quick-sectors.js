@@ -61,11 +61,13 @@
   line(container,'h4','Additional tariff treatments');
   if(!matches.length){line(container,'p','No match in the selected auto parts, aircraft, steel and aluminum mappings. Coverage is partial.');return;}
   const selected=[];
+  const showCharges=[];
   let sectorField,forcedField,previousForcedSelection;
   const summary=document.createElement('p');
   summary.className='tl272-subtotal';
   summary.setAttribute('aria-live','polite');
   function update(){
+   showCharges.forEach(render=>render());
    if(koreanControl&&selected.some(field=>field.value==='')){
     summary.textContent='Select auto-parts and UAS treatments after checking the product use.';return;
    }
@@ -99,6 +101,17 @@
    const field=card.querySelector('select');
    field.add(new Option('Select shipment facts',''));
    for(const [title,rate] of choices)field.add(new Option(title+' · '+rate+'%'+amount(rate),String(rate)));
+   const charge=document.createElement('output');
+   charge.className='tl272-treatment-charge';
+   card.insertBefore(charge,details);
+   showCharges.push(()=>{
+    const choice=choices[field.selectedIndex-1];
+    charge.hidden=!choice;
+    if(!choice){charge.textContent='';return;}
+    const [title,rate]=choice;
+    const provision=title.match(/^\d{4}\.\d{2}\.\d{2}/)?.[0];
+    charge.textContent=(provision?provision+' · ':'')+rate+'% additional'+amount(rate);
+   });
    selected.push(field);
    if(rule===forced){
     forcedField=field;

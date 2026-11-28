@@ -40,7 +40,7 @@ async function cataloguePreview(hts,classification){
   const [first,...others]=rows;
   const items=others.map(row=>`<li><strong>${safe(row.hts)}</strong> · ${safe(row.description)} · General rate ${safe(row.general||'See schedule')}</li>`).join('');
   classification.otherMatches=items?`<details class="catalogue-lines"><summary>Other matching classifications (${others.length})</summary><ul>${items}</ul></details>`:'';
-  return `<div class="tl272-primary-result">
+  return `<div class="tl272-classification">
    <div><p class="tl272-coo">HTS ${safe(first.hts)}</p><h3>${safe(first.description)}</h3></div>
    <div class="tl272-base-rate"><span>General duty rate</span><strong>${safe(first.general||'See schedule')}</strong></div>
   </div>`;
@@ -63,8 +63,10 @@ async function quickSearch(hts,coo){
   if(searchId!==latestSearch)return;
   const matches=result.candidates||[];
   panel.innerHTML=`<div class="tl272-head"><div><h3>Quick search results</h3><p class="tl272-coo">${safe(coo)} · Entry date ${safe(date)} · HTS 2026 Revision 21</p></div><button type="button" class="tl272-close" aria-label="Close quick results">✕</button></div>
-  ${catalogue}
-  <section id="quick-sectors"></section>
+  <div class="tl272-primary-result">
+   ${catalogue}
+   <section id="quick-sectors"></section>
+  </div>
   ${classification.otherMatches}
   <details class="tl272-evidence"><summary>Section 301 evidence</summary>
   <p class="tl272-notice">The additional-duty screen checks only ${quickPack.records.length} imported records from a 2024 USTR modification notice. It does not check the complete HTS schedule, all Section 301 lists, current exclusions or legal stacking. A missing match does not mean no tariff.</p>
