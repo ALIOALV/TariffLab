@@ -58,11 +58,12 @@
   };
   const forced=forcedLaborRule(coo,date,baseRate);
   if(forced)matches.push(forced);
-  line(container,'h4','Additional duty scenarios');
+  line(container,'h4','Additional tariff treatments');
   if(!matches.length){line(container,'p','No match in the selected auto parts, aircraft, steel and aluminum mappings. Coverage is partial.');return;}
   const selected=[];
   let sectorField,forcedField,previousForcedSelection;
   const summary=document.createElement('p');
+  summary.className='tl272-subtotal';
   summary.setAttribute('aria-live','polite');
   function update(){
    if(koreanControl&&selected.some(field=>field.value==='')){
@@ -78,20 +79,24 @@
    summary.textContent='Modeled subtotal · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes general base duty and displayed, selected layers only. Fees excluded.';
   }
   for(const rule of matches){
-   const card=line(container,'article','');card.className='tl272-match';
-   const body=line(card,'div','');
-   line(body,'h4',rule.name);
-   line(body,'p','Effective from '+rule.from+' · '+rule.conditions);
-   const source=line(body,'a','Official coverage ↗');source.href=rule.source;source.target='_blank';source.rel='noopener';
-   if(koreanControl&&rule===auto)line(body,'p','Potential auto-parts treatment. Confirm this classification and use under note 33(g) and (t). Rates below assume column 1 general.');
+   const card=line(container,'article','');card.className='tl272-treatment';
    const choices=treatments(rule,coo,date,baseRate);
-   if(!choices.length){line(body,'p','Historical country treatment requires review.');continue;}
+   if(!choices.length){
+    line(card,'h5',rule.name);
+    line(card,'p','Historical country treatment requires review.');
+   }
+   if(choices.length)line(card,'label',rule.name).append(document.createElement('select'));
+   const details=line(card,'details','');
+   line(details,'summary','Coverage and conditions');
+   line(details,'p','Effective from '+rule.from+' · '+rule.conditions);
+   const source=line(details,'a','Official coverage ↗');source.href=rule.source;source.target='_blank';source.rel='noopener';
+   if(koreanControl&&rule===auto)line(details,'p','Potential auto-parts treatment. Confirm this classification and use under note 33(g) and (t). Rates below assume column 1 general.');
+   if(!choices.length)continue;
    if(rule===auto&&coo!=='CN'){
-    const ref=line(body,'a','Country provisions · HTS Revision 21 ↗');
+    const ref=line(details,'a','Country provisions · HTS Revision 21 ↗');
     ref.href='https://www.usitc.gov/2026_hts_revision_21';ref.target='_blank';ref.rel='noopener';
    }
-   const label=line(body,'label','Model a treatment ');
-   const field=document.createElement('select');label.append(field);
+   const field=card.querySelector('select');
    field.add(new Option('Select shipment facts',''));
    for(const [title,rate] of choices)field.add(new Option(title+' · '+rate+'%'+amount(rate),String(rate)));
    selected.push(field);

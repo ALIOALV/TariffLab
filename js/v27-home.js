@@ -37,8 +37,13 @@ async function cataloguePreview(hts,classification){
   if(!rows.length)return '<p>No classification found in the bundled schedule.</p>';
   if(rows.length===1&&/^\d+(?:\.\d+)?%$/.test(rows[0].general))classification.rate=parseFloat(rows[0].general);
   if(rows.length===1&&rows[0].general==='Free')classification.rate=0;
-  const items=rows.map(row=>`<li><strong>${safe(row.hts)}</strong> · ${safe(row.description)} · General rate: ${safe(row.general||'See schedule')}</li>`).join('');
-  return '<details class="catalogue-lines" '+(rows.length===1?'open':'')+'><summary>'+rows.length+' matching classification'+(rows.length===1?'':'s')+'</summary><ul>'+items+'</ul></details>';
+  const [first,...others]=rows;
+  const items=others.map(row=>`<li><strong>${safe(row.hts)}</strong> · ${safe(row.description)} · General rate ${safe(row.general||'See schedule')}</li>`).join('');
+  classification.otherMatches=items?`<details class="catalogue-lines"><summary>Other matching classifications (${others.length})</summary><ul>${items}</ul></details>`:'';
+  return `<div class="tl272-primary-result">
+   <div><p class="tl272-coo">HTS ${safe(first.hts)}</p><h3>${safe(first.description)}</h3></div>
+   <div class="tl272-base-rate"><span>General duty rate</span><strong>${safe(first.general||'See schedule')}</strong></div>
+  </div>`;
  }catch{return '<p>The classification chapter could not be loaded. Run the search again to retry.</p>';}
 }
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value);
@@ -49,7 +54,7 @@ async function quickSearch(hts,coo){
  const shipment={date:$('quick-date').value,value:$('quick-value').value,mode:$('quick-mode').value};
  const {date,value}=shipment;
  try{
-  const classification={rate:null};
+  const classification={rate:null,otherMatches:''};
   const catalogue=await cataloguePreview(hts,classification);
   if(searchId!==latestSearch)return;
   if(!quickPack){const response=await fetch('data/indexes/section301_exact_2024.json',{cache:'no-cache'});if(!response.ok)throw Error('Source index could not be loaded ('+response.status+')');quickPack=await response.json();}
@@ -57,12 +62,15 @@ async function quickSearch(hts,coo){
   const result=window.TariffLabV25.evaluate({hts,coo,date,value},quickPack);
   if(searchId!==latestSearch)return;
   const matches=result.candidates||[];
-  panel.innerHTML=`<div class="tl272-head"><div><p class="tl27-eyebrow">Quick HTS research · partial historical coverage</p><h3>HTS ${safe(hts)} <span class="tl272-coo">${safe(coo)} · ${safe(date)}</span></h3></div><button type="button" class="tl272-close" aria-label="Close quick results">✕</button></div>
-  <h4>HTS catalogue · bundled 2026 Revision 21</h4>${catalogue}
-  <h4>Section 301 evidence</h4><p class="tl272-notice">The additional-duty screen checks only ${quickPack.records.length} imported records from a 2024 USTR modification notice. It does not check the complete HTS schedule, all Section 301 lists, current exclusions or legal stacking. A missing match does not mean no tariff.</p>
+  panel.innerHTML=`<div class="tl272-head"><div><h3>Quick search results</h3><p class="tl272-coo">${safe(coo)} · Entry date ${safe(date)} · HTS 2026 Revision 21</p></div><button type="button" class="tl272-close" aria-label="Close quick results">✕</button></div>
+  ${catalogue}
+  <section id="quick-sectors"></section>
+  ${classification.otherMatches}
+  <details class="tl272-evidence"><summary>Section 301 evidence</summary>
+  <p class="tl272-notice">The additional-duty screen checks only ${quickPack.records.length} imported records from a 2024 USTR modification notice. It does not check the complete HTS schedule, all Section 301 lists, current exclusions or legal stacking. A missing match does not mean no tariff.</p>
   ${matches.length?matches.map(m=>`<article class="tl272-match"><div><span class="tl272-tag">Source candidate · not confirmed payable</span><h4>Chapter 99: ${safe(m.chapter99)}</h4><p>Historical reference rate: <strong>${safe(Number(m.rate).toFixed(2))}%</strong> · ${safe(m.precision)}-digit match</p><p>Effective from ${safe(m.effectiveFrom)}${m.effectiveThrough?' through '+safe(m.effectiveThrough):''}</p>
   ${value!==''?`<p>Illustrative layer amount: <output data-amount="${safe(m.illustrativeAmount)}">${money(m.illustrativeAmount)}</output></p>`:''}<p class="tl272-note">Current applicability, exclusions, and stacking require review.</p></div>${m.sourceUrl?`<a href="${safe(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`:''}</article>`).join(''):'<div class="tl272-empty"><strong>No match in the 2024 Section 301 index.</strong><p>This is not an exemption or a zero-duty determination. Additional tariff research is required.</p></div>'}
-  <section id="quick-sectors"></section><details id="quick-measures"><summary>Other additional-duty measures to research</summary><div></div></details><div class="tl272-actions"><button class="tl27-primary" type="button" id="tl272-full">Open full duty simulator ↗</button><button class="tl27-secondary" type="button" id="tl272-research">HTS research workspace ↗</button></div>`;
+  </details><details id="quick-measures"><summary>Other additional-duty measures to research</summary><div></div></details><div class="tl272-actions"><button class="tl27-primary" type="button" id="tl272-full">Open full duty simulator ↗</button><button class="tl27-secondary" type="button" id="tl272-research">HTS research workspace ↗</button></div>`;
   const measures=panel.querySelector('#quick-measures');
   measures.addEventListener('toggle',async()=>{
    if(!measures.open||measures.dataset.loaded)return;
