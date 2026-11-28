@@ -47,7 +47,7 @@
   }
   return choices;
  }
- window.renderQuickSectors=function(container,{hts,coo,date,value},candidates,baseRate){
+ window.renderQuickSectors=function(container,{hts,coo,date,value},candidates,baseRate,selectedRates){
   const matches=sectors.filter(rule=>date>=rule.from&&rule.codes.some(code=>hts.startsWith(code)));
   const koreanControl=hts==='8537109170'&&coo==='KR'&&date>='2026-10-09';
   if(koreanControl)matches.unshift(auto);
@@ -101,16 +101,16 @@
    const field=card.querySelector('select');
    field.add(new Option('Select shipment facts',''));
    for(const [title,rate] of choices)field.add(new Option(title+' · '+rate+'%'+amount(rate),String(rate)));
-   const charge=document.createElement('output');
-   charge.className='tl272-treatment-charge';
-   card.insertBefore(charge,details);
+   const charge=line(selectedRates,'div','');
+   charge.className='tl272-selected-rate';
+   line(charge,'span',rule.name);
+   const rateLabel=line(charge,'strong','');
+   const treatmentLabel=line(charge,'span','');
+   treatmentLabel.className='tl272-selected-treatment';
    showCharges.push(()=>{
     const choice=choices[field.selectedIndex-1];
-    charge.hidden=!choice;
-    if(!choice){charge.textContent='';return;}
-    const [title,rate]=choice;
-    const provision=title.match(/^\d{4}\.\d{2}\.\d{2}/)?.[0];
-    charge.textContent=(provision?provision+' · ':'')+rate+'% additional'+amount(rate);
+    rateLabel.textContent=choice?choice[1]+'%':'Choose a treatment';
+    treatmentLabel.textContent=choice?choice[0]+amount(choice[1]):'';
    });
    selected.push(field);
    if(rule===forced){
@@ -132,6 +132,17 @@
     update();
    });
   }
-  if(selected.length){container.append(summary);update();}
+  if(selected.length){
+   if(candidates.length===1){
+    const [candidate]=candidates;
+    const reference=line(selectedRates,'div','');
+    reference.className='tl272-selected-rate';
+    line(reference,'span','Historical Section 301 reference');
+    line(reference,'strong',candidate.rate+'%');
+    line(reference,'span',candidate.chapter99);
+   }
+   container.append(summary);
+   update();
+  }
  };
 })();

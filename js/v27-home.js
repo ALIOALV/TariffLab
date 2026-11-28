@@ -38,10 +38,11 @@ async function cataloguePreview(hts,classification){
   if(rows.length===1&&/^\d+(?:\.\d+)?%$/.test(rows[0].general))classification.rate=parseFloat(rows[0].general);
   if(rows.length===1&&rows[0].general==='Free')classification.rate=0;
   const [first,...others]=rows;
+  classification.found=true;
   const items=others.map(row=>`<li><strong>${safe(row.hts)}</strong> · ${safe(row.description)} · General rate ${safe(row.general||'See schedule')}</li>`).join('');
   classification.otherMatches=items?`<details class="catalogue-lines"><summary>Other matching classifications (${others.length})</summary><ul>${items}</ul></details>`:'';
   return `<div class="tl272-classification">
-   <div><p class="tl272-coo">HTS ${safe(first.hts)}</p><h3>${safe(first.description)}</h3></div>
+   <div class="tl272-classification-main"><p class="tl272-coo">HTS ${safe(first.hts)} · ${safe(first.description)}</p><div class="tl272-selected-rates" aria-live="polite"></div></div>
    <div class="tl272-base-rate"><span>General duty rate</span><strong>${safe(first.general||'See schedule')}</strong></div>
   </div>`;
  }catch{return '<p>The classification chapter could not be loaded. Run the search again to retry.</p>';}
@@ -54,7 +55,7 @@ async function quickSearch(hts,coo){
  const shipment={date:$('quick-date').value,value:$('quick-value').value,mode:$('quick-mode').value};
  const {date,value}=shipment;
  try{
-  const classification={rate:null,otherMatches:''};
+  const classification={rate:null,otherMatches:'',found:false};
   const catalogue=await cataloguePreview(hts,classification);
   if(searchId!==latestSearch)return;
   if(!quickPack){const response=await fetch('data/indexes/section301_exact_2024.json',{cache:'no-cache'});if(!response.ok)throw Error('Source index could not be loaded ('+response.status+')');quickPack=await response.json();}
@@ -65,6 +66,7 @@ async function quickSearch(hts,coo){
   panel.innerHTML=`<div class="tl272-head"><div><h3>Quick search results</h3><p class="tl272-coo">${safe(coo)} · Entry date ${safe(date)} · HTS 2026 Revision 21</p></div><button type="button" class="tl272-close" aria-label="Close quick results">✕</button></div>
   <div class="tl272-primary-result">
    ${catalogue}
+   ${classification.found?'':'<div class="tl272-selected-rates" aria-live="polite"></div>'}
    <section id="quick-sectors"></section>
   </div>
   ${classification.otherMatches}
@@ -89,7 +91,7 @@ async function quickSearch(hts,coo){
     measures.dataset.loaded='true';
    }catch{list.textContent='Source register unavailable. Reopen to retry.';}
   });
-  window.renderQuickSectors(panel.querySelector('#quick-sectors'),{hts,coo,date,value},matches,classification.rate);
+  window.renderQuickSectors(panel.querySelector('#quick-sectors'),{hts,coo,date,value},matches,classification.rate,panel.querySelector('.tl272-selected-rates'));
   panel.querySelector('.tl272-close').addEventListener('click',()=>{panel.hidden=true});
   panel.querySelector('#tl272-full').addEventListener('click',()=>go('simulator',hts,coo,shipment));
   panel.querySelector('#tl272-research').addEventListener('click',()=>go('research',hts,coo,shipment));
