@@ -24,7 +24,7 @@
    const pair=euMembers.includes(coo)?[52,53]:({JP:[42,43],KR:[62,63],TW:[66,67]})[coo];
    if(pair){
     const options=[choices[1]];
-    if(base!==null)options.unshift(['9903.94.'+pair[base<15?1:0]+' · Covered part, column 1 general scenario',Math.max(0,15-base)]);
+    if(base!==null)options.unshift(['9903.94.'+pair[base<15?1:0]+' · Covered part, selected column 1 rate',Math.max(0,15-base)]);
     return options;
    }
    if(coo==='GB'){
@@ -47,7 +47,8 @@
   }
   return choices;
  }
- window.renderQuickSectors=function(container,{hts,coo,date,value},candidates,baseRate,selectedRates){
+ window.renderQuickSectors=function(container,{hts,coo,date,value},candidates,generalRate,selectedRates,preference){
+  const baseRate=preference?preference.rate:generalRate;
   const matches=sectors.filter(rule=>date>=rule.from&&rule.codes.some(code=>hts.startsWith(code)));
   const koreanControl=hts==='8537109170'&&coo==='KR'&&date>='2026-10-09';
   if(koreanControl)matches.unshift(auto);
@@ -56,7 +57,7 @@
   const line=(parent,tag,text)=>{
    const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
   };
-  const forced=forcedLaborRule(coo,date,baseRate);
+  const forced=forcedLaborRule(coo,date,generalRate);
   if(forced)matches.push(forced);
   line(container,'h4','Additional tariff treatments');
   if(!matches.length){line(container,'p','No match in the selected auto parts, aircraft, steel and aluminum mappings. Coverage is partial.');return;}
@@ -75,11 +76,15 @@
     summary.textContent='Both Section 232 uses were selected. Review their interaction before calculating a subtotal.';return;
    }
    if(forcedField&&forcedField.value===''){summary.textContent='Select the forced labor treatment to calculate the subtotal.';return;}
+   if(preference&&['JP','KR'].includes(coo)&&forcedField?.selectedIndex===1&&forced.regular!==null&&baseRate!==generalRate){
+    summary.textContent='Review the Section 301 duty basis for this preference before calculating a combined rate.';return;
+   }
    const rates=[baseRate,...candidates.map(item=>item.rate),...selected.map(field=>Number(field.value))];
+   if(preference&&baseRate===null){summary.textContent='This special rate requires a separate calculation using the HTS rate terms.';return;}
    if(coo==='RU'||baseRate==null||candidates.length>1){summary.textContent='Combined rate requires further review.';return;}
    const total=rates.reduce((sum,rate)=>sum+rate,0);
    const historicalNote=candidates.length===1?' Includes the historical Section 301 reference below.':'';
-   summary.textContent='Modeled subtotal · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes general base duty and selected layers. Fees excluded.'+historicalNote;
+   summary.textContent='Modeled subtotal · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes the displayed base duty and selected layers. Fees excluded.'+historicalNote;
   }
   for(const rule of matches){
    const card=line(container,'article','');card.className='tl272-treatment';
@@ -93,7 +98,7 @@
    line(details,'summary','Coverage and conditions');
    line(details,'p','Effective from '+rule.from+' · '+rule.conditions);
    const source=line(details,'a','Official coverage ↗');source.href=rule.source;source.target='_blank';source.rel='noopener';
-   if(koreanControl&&rule===auto)line(details,'p','Potential auto-parts treatment. Confirm this classification and use under note 33(g) and (t). Rates below assume column 1 general.');
+   if(koreanControl&&rule===auto)line(details,'p','Potential auto-parts treatment. Confirm this classification and use under note 33(g) and (t). The modeled rate uses the selected column 1 duty rate.');
    if(!choices.length)continue;
    if(rule===auto&&coo!=='CN'){
     const ref=line(details,'a','Country provisions · HTS Revision 21 ↗');
@@ -117,6 +122,11 @@
    if(rule===forced){
     forcedField=field;
     if(rule.regular!==null)field.selectedIndex=1;
+    if(preference?.rate===0&&['S','S+'].includes(preference.spi)){
+     const provision=coo==='MX'?'9903.05.94':'9903.05.93';
+     const exemption=choices.findIndex(([title])=>title.startsWith(provision));
+     if(exemption>=0)field.selectedIndex=exemption+1;
+    }
    }else if(rule===auto||rule.name==='Steel'||rule.name==='Aluminum')sectorField=field;
    field.addEventListener('change',()=>{
     if(forcedField&&sectorField){

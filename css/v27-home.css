@@ -123,3 +123,8 @@ body.tl27-on > :not(#tl27-home):not(script):not(style){display:none!important}
 #tl27-home .tl272-selected-treatment { font-size:.875rem; overflow-wrap:anywhere; }
 
 #tl27-home .tl272-historical-rate { display:grid; gap:4px; margin-top:16px; padding-top:12px; border-top:1px solid #55968f; color:#bce7e5; font-size:.875rem; }
+
+#tl27-home #quick-spi { display:grid; gap:6px; margin-top:16px; }
+#tl27-home #quick-spi:empty { display:none; }
+#tl27-home #quick-spi select { width:100%; min-width:0; }
+#tl27-home #quick-spi p { margin:0; color:#bce7e5; font-size:.875rem; }

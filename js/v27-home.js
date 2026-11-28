@@ -27,6 +27,24 @@ root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(
 $('tl27-search').addEventListener('submit',async e=>{e.preventDefault();const h=$('tl27-hts').value.replace(/\D/g,'');if(![8,10].includes(h.length)){$('tl27-hts').setCustomValidity('Enter an 8- or 10-digit HTS code');$('tl27-hts').reportValidity();return}$('tl27-hts').setCustomValidity('');await quickSearch(h,$('tl27-coo').value)});
 let quickPack=null;
 let latestSearch=0;
+// Agreement symbols in the HTS Column 1 Special subcolumn.
+const agreementSPIs={
+ AU:['AU','Australia FTA'],BH:['BH','Bahrain FTA'],CL:['CL','Chile FTA'],
+ CO:['CO','Colombia TPA'],IL:['IL','Israel FTA'],JO:['JO','Jordan FTA'],
+ JP:['JP','U.S.–Japan Trade Agreement'],KR:['KR','KORUS FTA'],MA:['MA','Morocco FTA'],
+ OM:['OM','Oman FTA'],PA:['PA','Panama TPA'],PE:['PE','Peru TPA'],SG:['SG','Singapore FTA']
+};
+const dutyPercent=text=>/^free$/i.test(text)?0:/^\d+(?:\.\d+)?%$/.test(text)?parseFloat(text):null;
+function agreementRates(special,origin){
+ const country=agreementSPIs[origin];
+ const codes=['CA','MX'].includes(origin)?['S','S+']:['CR','DO','SV','GT','HN','NI'].includes(origin)?['P','P+']:country?[country[0]]:[];
+ const name=country?.[1]|| (codes[0]==='S'?'USMCA':'CAFTA-DR');
+ const groups=[...String(special||'').matchAll(/([^()]+)\(([A-Z+*,\s]+)\)/g)];
+ return codes.flatMap(spi=>{
+  const rates=groups.filter(group=>group[2].split(',').some(code=>code.trim()===spi)).map(group=>group[1].trim());
+  return rates.length===1?[{spi,name,text:rates[0],rate:dutyPercent(rates[0])}]:[];
+ });
+}
 async function cataloguePreview(hts,classification){
  const chapter=hts.slice(0,2);
  if(!/^0[1-9]$|^[1-9][0-9]$/.test(chapter)||['77','99'].includes(chapter))return '<p>No bundled classification chapter for this code.</p>';
@@ -35,15 +53,18 @@ async function cataloguePreview(hts,classification){
   if(!response.ok)throw Error();
   const rows=(await response.json()).filter(row=>row.hts.startsWith(hts));
   if(!rows.length)return '<p>No classification found in the bundled schedule.</p>';
-  if(rows.length===1&&/^\d+(?:\.\d+)?%$/.test(rows[0].general))classification.rate=parseFloat(rows[0].general);
-  if(rows.length===1&&rows[0].general==='Free')classification.rate=0;
+  if(rows.length===1){
+   classification.general=rows[0].general||'See schedule';
+   classification.rate=dutyPercent(classification.general);
+   classification.special=rows[0].special;
+  }
   const [first,...others]=rows;
   classification.found=true;
   const items=others.map(row=>`<li><strong>${safe(row.hts)}</strong> · ${safe(row.description)} · General rate ${safe(row.general||'See schedule')}</li>`).join('');
   classification.otherMatches=items?`<details class="catalogue-lines"><summary>Other matching classifications (${others.length})</summary><ul>${items}</ul></details>`:'';
   return `<div class="tl272-classification">
    <div class="tl272-classification-main"><p class="tl272-coo">HTS ${safe(first.hts)} · ${safe(first.description)}</p><div class="tl272-selected-rates" aria-live="polite"></div></div>
-   <div class="tl272-base-rate"><span>General duty rate</span><strong>${safe(first.general||'See schedule')}</strong></div>
+   <div class="tl272-base-rate" aria-live="polite"><span>General duty rate</span><strong>${safe(first.general||'See schedule')}</strong></div>
   </div>`;
  }catch{return '<p>The classification chapter could not be loaded. Run the search again to retry.</p>';}
 }
@@ -67,6 +88,7 @@ async function quickSearch(hts,coo){
   <div class="tl272-primary-result">
    ${catalogue}
    ${classification.found?'':'<div class="tl272-selected-rates" aria-live="polite"></div>'}
+   <div id="quick-spi"></div>
    <section id="quick-sectors"></section>
   </div>
   ${classification.otherMatches}
@@ -91,7 +113,30 @@ async function quickSearch(hts,coo){
     measures.dataset.loaded='true';
    }catch{list.textContent='Source register unavailable. Reopen to retry.';}
   });
-  window.renderQuickSectors(panel.querySelector('#quick-sectors'),{hts,coo,date,value},matches,classification.rate,panel.querySelector('.tl272-selected-rates'));
+  const sectorPanel=panel.querySelector('#quick-sectors');
+  const rateCards=panel.querySelector('.tl272-selected-rates');
+  const renderTreatments=preference=>{
+   sectorPanel.replaceChildren();
+   rateCards.replaceChildren();
+   window.renderQuickSectors(sectorPanel,{hts,coo,date,value},matches,classification.rate,rateCards,preference);
+  };
+  const preferences=agreementRates(classification.special,coo);
+  if(preferences.length){
+   const selector=panel.querySelector('#quick-spi');
+   selector.innerHTML=`<label for="quick-spi-selection">Trade agreement (SPI)</label>
+    <select id="quick-spi-selection"><option value="">General duty · ${safe(classification.general)}</option>
+    ${preferences.map(p=>`<option value="${safe(p.spi)}">${safe(p.name)} (${safe(p.spi)}) · ${safe(p.text)}</option>`).join('')}</select>
+    <p>Select a preference only if the shipment meets the agreement’s eligibility and claim requirements. Changing the SPI refreshes the tariff treatment selections.</p>`;
+   const field=selector.querySelector('select');
+   const rate=panel.querySelector('.tl272-base-rate');
+   field.addEventListener('change',()=>{
+    const preference=preferences.find(p=>p.spi===field.value);
+    rate.querySelector('span').textContent=preference?`${preference.name} (${preference.spi}) duty rate`:'General duty rate';
+    rate.querySelector('strong').textContent=preference?.text||classification.general;
+    renderTreatments(preference);
+   });
+  }
+  renderTreatments();
   panel.querySelector('.tl272-close').addEventListener('click',()=>{panel.hidden=true});
   panel.querySelector('#tl272-full').addEventListener('click',()=>go('simulator',hts,coo,shipment));
   panel.querySelector('#tl272-research').addEventListener('click',()=>go('research',hts,coo,shipment));
