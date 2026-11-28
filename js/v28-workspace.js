@@ -9,9 +9,9 @@ document.addEventListener('pointerdown',event=>{
 advanced.addEventListener('keydown',event=>{
  if(event.key==='Escape'){advanced.open=false;advanced.querySelector('summary').focus();}
 });
-const primary=['research','calc','sources'];
-const names={simulator:'Duty stacking',research:'HTS research',calc:'Costs & fees',sources:'Sources',compliance:'Origin & PGA',pgaMatrix:'PGA matrix',batch:'Batch analysis',datasets:'HTS datasets'};
-for(const b of buttons){const id=b.dataset.tab;b.textContent=names[id]||b.textContent;if(id==='simulator'){b.hidden=true;b.style.display='none';}else if(!primary.includes(id))menu.append(b)}
+const primary=['simulator','research','calc','sources'];
+const names={simulator:'Duty Results',research:'HTS research',calc:'Costs & fees',sources:'Sources',compliance:'Origin & PGA',pgaMatrix:'PGA matrix',batch:'Batch analysis',datasets:'HTS datasets'};
+for(const b of buttons){const id=b.dataset.tab;b.textContent=names[id]||b.textContent;if(!primary.includes(id))menu.append(b)}
 for(const id of primary){const b=buttons.find(b=>b.dataset.tab===id);if(b)nav.append(b)}
 nav.append(advanced);
 const home=document.createElement('button');home.id='tl28-home';home.type='button';home.innerHTML='<span aria-hidden="true"></span>';home.title='Quick Search';home.setAttribute('aria-label','Quick Search');nav.insertBefore(home,nav.firstChild);
@@ -26,27 +26,7 @@ function update(id){
  context.replaceChildren();
  advanced.open=false;
  if(!page)return;
- if(id==='research'||id==='simulator'){
-  const modes=document.createElement('nav');
-  modes.setAttribute('aria-label','HTS research views');
-  for(const [key,label] of [['research','Classification'],['simulator','Duty layers & evidence']]){
-   const switcher=document.createElement('button');
-   switcher.type='button';
-   switcher.textContent=label;
-   switcher.setAttribute('aria-pressed',String(key===id));
-   switcher.onclick=()=>{
-    const from=id==='research'?'research':'v09',to=key==='research'?'research':'v09';
-    for(const suffix of ['Hts','Country','Date']){
-     const source=document.getElementById(from+suffix),target=document.getElementById(to+suffix);
-     if(source&&target)target.value=source.value;
-    }
-    buttons.find(b=>b.dataset.tab===key)?.click();
-   };
-   modes.append(switcher);
-  }
-  context.append(modes);
-  buttons.find(b=>b.dataset.tab==='research')?.classList.add('active');
- }
+ if(id==='simulator')return;
  const headings=[...page.querySelectorAll('h2')].filter(h=>!h.closest('[hidden],.hidden'));
  if(headings.length<2)return;
  const jumps=document.createElement('nav');
@@ -64,8 +44,25 @@ function update(id){
  }
  context.append(jumps);
 }
-buttons.forEach(b=>b.addEventListener('click',()=>{update(b.dataset.tab);if(b.parentElement===menu)advanced.open=false;window.scrollTo({top:0,behavior:'instant'});}));
-update(document.querySelector('.shell nav button.active')?.dataset.tab||'research');
+let activePage=buttons.find(button=>button.classList.contains('active'))?.dataset.tab||'research';
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ const next=button.dataset.tab;
+ if((activePage==='research'&&next==='simulator')||(activePage==='simulator'&&next==='research')){
+  const from=activePage==='research'?'research':'v09';
+  const to=next==='research'?'research':'v09';
+  for(const suffix of ['Hts','Country','Date']){
+   const source=document.getElementById(from+suffix),target=document.getElementById(to+suffix);
+   if(source&&target)target.value=source.value;
+  }
+  if(next==='simulator')document.getElementById('v09Hts').dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ if(next==='simulator')document.querySelector('[data-v13tab=overview]')?.click();
+ activePage=next;
+ update(next);
+ window.scrollTo({top:0,behavior:'instant'});
+}));
+update(activePage);
+if(location.hash==='#simulator')buttons.find(button=>button.dataset.tab==='simulator')?.click();
 const canAnimate=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof Element.prototype.animate==='function';
 window.tl281AnimateOut=(el,direction,done)=>{if(!el||!canAnimate()){done();return;}const x=direction==='left'?'-14vw':'14vw';const a=el.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+x+')'}],{duration:260,easing:'cubic-bezier(.4,0,1,1)'});a.onfinish=done;a.oncancel=done;};
 window.tl281AnimateIn=(el,direction)=>{if(!el||!canAnimate())return;const x=direction==='left'?'-14vw':'14vw';el.animate([{opacity:0,transform:'translateX('+x+')'},{opacity:1,transform:'translateX(0)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});};

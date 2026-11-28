@@ -14,7 +14,9 @@ function motion(on){active=on&&!reduced;cancelAnimationFrame(raf);if(active)raf=
 const originNames=new Intl.DisplayNames(['en'],{type:'region'});
 const origins=$('tl27-coo');
 for(const iso of [...forcedLaborCountryCodes(),'LI']){
- if(!Array.from(origins.options).some(option=>option.value===iso))origins.add(new Option(originNames.of(iso),iso));
+ for(const field of [origins,$('v09Country'),$('researchCountry'),$('tl26-coo')]){
+  if(field&&!Array.from(field.options).some(option=>option.value===iso))field.add(new Option(originNames.of(iso),iso));
+ }
 }
 const localDay=new Date();
 $('quick-date').value=new Date(localDay-localDay.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -22,7 +24,7 @@ function go(tab,hts,coo,shipment){document.body.classList.remove('tl27-on');root
   for(const id of ['researchDate','v09Date','tl26-date'])if($(id))$(id).value=shipment.date;
   for(const id of ['v09Value','tl26-value'])if($(id))$(id).value=shipment.value;
   if(shipment.mode&&$('v09Mode'))$('v09Mode').value=shipment.mode;
- }if(hts){const vals=['researchHts','v09Hts','tl26-hts'];vals.forEach(id=>{if($(id))$(id).value=hts});if($('researchCountry'))$('researchCountry').value=coo;if($('v09Country'))$('v09Country').value=coo;if($('tl26-coo'))$('tl26-coo').value=coo;}window.scrollTo({top:0,behavior:'instant'});window.tl281AnimateIn?.(document.querySelector('.shell'),'right');}
+ }if(hts){const vals=['researchHts','v09Hts','tl26-hts'];vals.forEach(id=>{if($(id))$(id).value=hts});if($('researchCountry'))$('researchCountry').value=coo;if($('v09Country'))$('v09Country').value=coo;if($('tl26-coo'))$('tl26-coo').value=coo;}if(tab==='simulator'&&hts){$('v09Hts')?.dispatchEvent(new Event('input',{bubbles:true}));if(shipment?.value)$('v09Run')?.click();}window.scrollTo({top:0,behavior:'instant'});window.tl281AnimateIn?.(document.querySelector('.shell'),'right');}
 root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go==='sources'?'sources':b.dataset.go==='research'?'research':'simulator')));
 $('tl27-search').addEventListener('submit',async e=>{e.preventDefault();const h=$('tl27-hts').value.replace(/\D/g,'');if(![8,10].includes(h.length)){$('tl27-hts').setCustomValidity('Enter an 8- or 10-digit HTS code');$('tl27-hts').reportValidity();return}$('tl27-hts').setCustomValidity('');await quickSearch(h,$('tl27-coo').value)});
 let quickPack=null;
