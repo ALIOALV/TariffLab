@@ -121,3 +121,5 @@ body.tl27-on > :not(#tl27-home):not(script):not(style){display:none!important}
 }
 #tl27-home .tl272-selected-rate strong { color:#e8fffa; font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.15; }
 #tl27-home .tl272-selected-treatment { font-size:.875rem; overflow-wrap:anywhere; }
+
+#tl27-home .tl272-historical-rate { display:grid; gap:4px; margin-top:16px; padding-top:12px; border-top:1px solid #55968f; color:#bce7e5; font-size:.875rem; }

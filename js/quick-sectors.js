@@ -78,7 +78,8 @@
    const rates=[baseRate,...candidates.map(item=>item.rate),...selected.map(field=>Number(field.value))];
    if(coo==='RU'||baseRate==null||candidates.length>1){summary.textContent='Combined rate requires further review.';return;}
    const total=rates.reduce((sum,rate)=>sum+rate,0);
-   summary.textContent='Modeled subtotal · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes general base duty and displayed, selected layers only. Fees excluded.';
+   const historicalNote=candidates.length===1?' Includes the historical Section 301 reference below.':'';
+   summary.textContent='Modeled subtotal · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes general base duty and selected layers. Fees excluded.'+historicalNote;
   }
   for(const rule of matches){
    const card=line(container,'article','');card.className='tl272-treatment';
@@ -133,15 +134,15 @@
    });
   }
   if(selected.length){
+   container.append(summary);
    if(candidates.length===1){
     const [candidate]=candidates;
-    const reference=line(selectedRates,'div','');
-    reference.className='tl272-selected-rate';
+    const reference=line(container,'div','');
+    reference.className='tl272-historical-rate';
     line(reference,'span','Historical Section 301 reference');
     line(reference,'strong',candidate.rate+'%');
-    line(reference,'span',candidate.chapter99);
+    line(reference,'span',candidate.chapter99+' · Research reference. Verify current applicability before using this rate.');
    }
-   container.append(summary);
    update();
   }
  };
