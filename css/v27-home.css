@@ -65,3 +65,6 @@ body.tl27-on > :not(#tl27-home):not(script):not(style){display:none!important}
 #tl27-home .tl272-close{background:transparent;border:1px solid #476674;color:white;border-radius:10px}
 #tl27-home .tl272-error{color:#ffd4b7}
 #tl27-home .tl272-match a{align-self:center;color:#a0f7e9}
+
+#tl27-search{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:end}
+#tl27-search input,#tl27-search select{min-width:0;width:100%;box-sizing:border-box}

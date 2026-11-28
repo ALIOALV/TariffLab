@@ -3,18 +3,67 @@ const shell=document.querySelector('.shell'),nav=shell?.querySelector(':scope > 
 const buttons=[...nav.querySelectorAll(':scope > button[data-tab]')];
 const advanced=document.createElement('details');advanced.id='tl28-advanced';advanced.innerHTML='<summary>More tools ▾</summary><div class="tl28-menu"></div>';
 const menu=advanced.querySelector('.tl28-menu');
-function placeMenu(){const r=advanced.getBoundingClientRect();menu.style.left=Math.max(12,Math.min(window.innerWidth-270,r.right-255))+'px';menu.style.top=Math.min(window.innerHeight-20,r.bottom+8)+'px';}
-advanced.addEventListener('toggle',()=>{if(advanced.open)placeMenu()});window.addEventListener('resize',()=>{if(advanced.open)placeMenu()});window.addEventListener('scroll',()=>{if(advanced.open)placeMenu()},{passive:true});
-const primary=['simulator','research','calc','sources'];
+document.addEventListener('pointerdown',event=>{
+ if(!advanced.contains(event.target))advanced.open=false;
+});
+advanced.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){advanced.open=false;advanced.querySelector('summary').focus();}
+});
+const primary=['research','calc','sources'];
 const names={simulator:'Duty stacking',research:'HTS research',calc:'Costs & fees',sources:'Sources',compliance:'Origin & PGA',pgaMatrix:'PGA matrix',batch:'Batch analysis',datasets:'HTS datasets'};
-for(const b of buttons){const id=b.dataset.tab;b.textContent=names[id]||b.textContent;if(!primary.includes(id))menu.append(b)}
+for(const b of buttons){const id=b.dataset.tab;b.textContent=names[id]||b.textContent;if(id==='simulator'){b.hidden=true;b.style.display='none';}else if(!primary.includes(id))menu.append(b)}
 for(const id of primary){const b=buttons.find(b=>b.dataset.tab===id);if(b)nav.append(b)}
 nav.append(advanced);
-const home=document.createElement('button');home.id='tl28-home';home.type='button';home.textContent='⌂ Quick Search';nav.insertBefore(home,nav.firstChild);
-home.addEventListener('click',()=>document.querySelector('#tl27-back')?.click());
+const home=document.createElement('button');home.id='tl28-home';home.type='button';home.innerHTML='<span aria-hidden="true"></span>';home.title='Quick Search';home.setAttribute('aria-label','Quick Search');nav.insertBefore(home,nav.firstChild);
+home.addEventListener('click',()=>{
+ document.querySelector('#tl27-back')?.click();
+ const field=document.querySelector('#tl27-hts');
+ field?.scrollIntoView({block:'center'});field?.focus({preventScroll:true});
+});
 const context=document.createElement('div');context.id='tl28-context';context.setAttribute('aria-live','polite');nav.after(context);
-const copy={simulator:['DUTY STACKING','Duty stacking, without the noise.','Enter shipment details and review research candidates, potential duty layers, unresolved conditions, and evidence in one workspace.'],research:['HTS RESEARCH','Find the classification context.','Search tariff descriptions and supporting references before moving to a calculation.'],calc:['COSTS & FEES','Understand the landed-cost inputs.','Review supported base-duty calculations, customs fees, and manual Chapter 99 scenarios with explicit limitations.'],sources:['SOURCES & LIMITATIONS','Evidence behind the numbers.','Official source links, coverage notes, and research limitations in one place.'],compliance:['ORIGIN & PGA','Review origin and agency questions.','Research product facts, origin and potential government-agency requirements.'],pgaMatrix:['PGA MATRIX','Screen regulatory signals.','Explore research signals; verify actual agency requirements independently.'],batch:['BATCH ANALYSIS','Analyze multiple lines.','Upload and export line-level estimates using the existing calculation engine.'],datasets:['HTS DATA','Manage tariff revisions.','Import official schedules and inspect local revision coverage.']};
-function update(id){const [k,title,desc]=copy[id]||copy.simulator;context.innerHTML='<div class="tl28-eyebrow">TARIFFLAB / '+k+'</div><h1>'+title+'</h1><p>'+desc+'</p>';advanced.open=false;}
+function update(id){
+ const page=document.getElementById(id);
+ context.replaceChildren();
+ advanced.open=false;
+ if(!page)return;
+ if(id==='research'||id==='simulator'){
+  const modes=document.createElement('nav');
+  modes.setAttribute('aria-label','HTS research views');
+  for(const [key,label] of [['research','Classification'],['simulator','Duty layers & evidence']]){
+   const switcher=document.createElement('button');
+   switcher.type='button';
+   switcher.textContent=label;
+   switcher.setAttribute('aria-pressed',String(key===id));
+   switcher.onclick=()=>{
+    const from=id==='research'?'research':'v09',to=key==='research'?'research':'v09';
+    for(const suffix of ['Hts','Country','Date']){
+     const source=document.getElementById(from+suffix),target=document.getElementById(to+suffix);
+     if(source&&target)target.value=source.value;
+    }
+    buttons.find(b=>b.dataset.tab===key)?.click();
+   };
+   modes.append(switcher);
+  }
+  context.append(modes);
+  buttons.find(b=>b.dataset.tab==='research')?.classList.add('active');
+ }
+ const headings=[...page.querySelectorAll('h2')].filter(h=>!h.closest('[hidden],.hidden'));
+ if(headings.length<2)return;
+ const jumps=document.createElement('nav');
+ jumps.setAttribute('aria-label','Sections on this page');
+ for(const heading of headings){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=heading.firstChild.textContent.trim().replace(/^\d+\s*\/\s*/, '');
+  button.addEventListener('click',()=>{
+   heading.tabIndex=-1;
+   heading.focus({preventScroll:true});
+   heading.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+  jumps.append(button);
+ }
+ context.append(jumps);
+}
 buttons.forEach(b=>b.addEventListener('click',()=>{update(b.dataset.tab);if(b.parentElement===menu)advanced.open=false;window.scrollTo({top:0,behavior:'instant'});}));
 update(document.querySelector('.shell nav button.active')?.dataset.tab||'research');
 const canAnimate=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof Element.prototype.animate==='function';

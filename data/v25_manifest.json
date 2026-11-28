@@ -10,8 +10,8 @@
     },
     {
       "path": "data/chapter99_reference.json",
-      "bytes": 1437242,
-      "sha256": "7a53b7c9001ec6ad4bc0f4e6465caf563792e722839b82800afd1ccbfc598569"
+      "bytes": 1442646,
+      "sha256": "707748c995659f657908e6c2b936944932a92ca2860391dbc44161d1a4bd30e7"
     },
     {
       "path": "data/chapter99_rules.json",
@@ -505,8 +505,8 @@
     },
     {
       "path": "data/indexes/chapter99_lookup.json",
-      "bytes": 770545,
-      "sha256": "74297d3cdc0a522500d06992aca1b0fdf145ea1c89516df111f749c9ab20ff55"
+      "bytes": 774033,
+      "sha256": "ed7fda932fa540805e10b40e1e2457df9522b08c07b1925d84acd629b33c6713"
     },
     {
       "path": "data/indexes/section301_exact_2024.json",
@@ -515,8 +515,8 @@
     },
     {
       "path": "data/official_measure_register_2026.json",
-      "bytes": 3263,
-      "sha256": "6523c19762ae0cb5f5299f44521d9f160b02cb084b004263763166597c59bbaa"
+      "bytes": 13491,
+      "sha256": "3bd14a75b397ac5bfb85b5747707c533bf0a9380f12f120d456af0e4099e6b8f"
     },
     {
       "path": "data/pga_screening_reference.json",

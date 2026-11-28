@@ -1,55 +1,274 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-10-15",
+  "snapshotDate": "2026-11-28",
   "disclaimer": "Source register only. No legal applicability or duty rate is approved by this file.",
   "measures": [
+    {
+      "id": "NOV-HTS",
+      "title": "2026 HTS Revision 23",
+      "description": "USITC published Revision 23 on November 10. It lists the China Section 301 exclusion extension and maritime suspension as its modification sources.",
+      "sourceDate": "2026-11-10",
+      "sourceUrl": "https://www.usitc.gov/harmonized_tariff_information/hts/archive/list",
+      "statusLabel": "Official schedule",
+      "reviewStatus": "SOURCE_ONLY",
+      "payable": false
+    },
+    {
+      "id": "NOV-CN-EXCLUSIONS",
+      "title": "China · Section 301 product exclusions",
+      "description": "USTR extended all 178 exclusions under 9903.88.69 and 9903.88.70. The extension covers qualifying consumption entries and withdrawals from 12:01 a.m. Eastern on November 10, 2026, until before 11:59 p.m. Eastern on January 9, 2027. Confirm the ten-digit classification and product description against U.S. notes 20(vvv) and 20(www).",
+      "sourceDate": "2026-11-10",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-22925.htm",
+      "statusLabel": "Final · exclusions extended",
+      "reviewStatus": "FINAL",
+      "payable": false,
+      "origins": [
+        "CN"
+      ]
+    },
+    {
+      "id": "NOV-CN-MARITIME",
+      "title": "China · Section 301 maritime action",
+      "description": "USTR continued the suspension through 11:59 p.m. Eastern on January 9, 2027. The action covers certain maritime service fees and equipment duties. Chapter 99 headings 9903.91.12–9903.91.16 now specify January 10, 2027 as their start date.",
+      "sourceDate": "2026-11-10",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-22867.htm",
+      "statusLabel": "Final · suspension extended",
+      "reviewStatus": "FINAL",
+      "payable": false,
+      "origins": [
+        "CN"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-CN",
+      "title": "China · Section 301 excess capacity",
+      "description": "USTR proposed up to 20% on goods outside the annexes, net of the forced-labor Section 301 duty, up to 10% on Annex A goods, and exemptions for certain Annex B goods. Written comments are due January 5, 2027.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false,
+      "origins": [
+        "CN"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-MX-NO",
+      "title": "Mexico and Norway · Section 301 excess capacity",
+      "description": "Both investigations are ongoing. As of November 25, USTR had issued no determination or proposed duty for either economy in these investigations.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Investigation pending",
+      "reviewStatus": "INVESTIGATION",
+      "payable": false,
+      "origins": [
+        "MX",
+        "NO"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-KR",
+      "title": "South Korea · Section 301 excess capacity",
+      "description": "USTR proposed up to 15%, net of most-favored-nation (MFN) rates and existing Section 301 duties, with product exemptions. Written comments are due January 5, 2027.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false,
+      "origins": [
+        "KR"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-TH",
+      "title": "Thailand · Section 301 excess capacity",
+      "description": "USTR proposed up to 18%, net of existing Section 301 duties, with product exemptions. Written comments are due January 5, 2027.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false,
+      "origins": [
+        "TH"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-VN",
+      "title": "Vietnam · Section 301 excess capacity",
+      "description": "USTR proposed up to 35%, net of existing Section 301 duties, with product exemptions. USTR is also considering a 20% rate if a qualifying reciprocal trade agreement is reached. Written comments are due January 5, 2027.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false,
+      "origins": [
+        "VN"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-OTHER-15",
+      "title": "EU, Japan, Switzerland and Taiwan · Section 301 excess capacity",
+      "description": "USTR proposed a 15% rate for the EU and up to 15% for Japan, Switzerland and Taiwan, net of MFN rates and existing Section 301 duties, with product exemptions. Written comments are due January 5, 2027.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false,
+      "origins": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "JP",
+        "CH",
+        "TW"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-OTHER-18",
+      "title": "Bangladesh, Cambodia, Indonesia and Malaysia · Section 301 excess capacity",
+      "description": "USTR proposed up to 18%, net of existing Section 301 duties, with product exemptions. Written comments are due January 5, 2027.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false,
+      "origins": [
+        "BD",
+        "KH",
+        "ID",
+        "MY"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-IN",
+      "title": "India · Section 301 excess capacity",
+      "description": "USTR proposed up to 25%, net of existing Section 301 duties, with product exemptions, and is considering 17% if a qualifying trade agreement is reached. Written comments are due January 5, 2027.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false,
+      "origins": [
+        "IN"
+      ]
+    },
+    {
+      "id": "NOV-CAPACITY-SG",
+      "title": "Singapore · Section 301 excess capacity",
+      "description": "USTR proposed up to 20%, net of existing Section 301 duties, with product exemptions, and is considering 10% depending on trade negotiations. Written comments are due January 5, 2027.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false,
+      "origins": [
+        "SG"
+      ]
+    },
+    {
+      "id": "NOV-VN-IP",
+      "title": "Vietnam · Section 301 intellectual property investigation",
+      "description": "USTR extended its separate intellectual property investigation by three months, effective November 3, 2026.",
+      "sourceDate": "2026-11-10",
+      "sourceUrl": "https://www.govinfo.gov/app/details/FR-2026-11-10/2026-22868",
+      "statusLabel": "Investigation extended",
+      "reviewStatus": "INVESTIGATION",
+      "payable": false,
+      "origins": [
+        "VN"
+      ]
+    },
+    {
+      "id": "NOV-BR",
+      "title": "Brazil · Section 301 sugar and aircraft proposal",
+      "description": "USTR proposed 10% additional duty on finished aircraft from Brazil and new per-kilogram duties on covered out-of-quota sugar from all origins, replacing the existing Brazil-specific Section 301 sugar duty.",
+      "sourceDate": "2026-11-25",
+      "sourceUrl": "https://www.ustr.gov/sites/default/files/files/Press/Releases/2026/Brazil%20301%20Modification%20FRN.pdf",
+      "statusLabel": "Proposal · public comment",
+      "reviewStatus": "PROPOSED",
+      "payable": false
+    },
+    {
+      "id": "NOV-POLYSILICON",
+      "title": "Section 232 · polysilicon and derivatives",
+      "description": "CBP opened ACE certification testing on November 12 for the Section 232 polysilicon measures scheduled to take effect December 4. The bulletin lists simulated reporting codes for testing.",
+      "sourceDate": "2026-11-12",
+      "sourceUrl": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4329026",
+      "statusLabel": "Certification testing · December effective date",
+      "reviewStatus": "SOURCE_ONLY",
+      "payable": false
+    },
     {
       "id": "SRC01",
       "title": "2026 HTS Revision 21",
       "description": "USITC published Revision 21 on October 9, 2026. The revision is an official tariff schedule source, not a ready-made HTS-to-additional-duty mapping.",
       "sourceDate": "2026-10-09",
       "sourceUrl": "https://www.usitc.gov/2026_hts_revision_21",
-      "statusLabel": "Official source identified \u00b7 mapping pending",
+      "statusLabel": "Official source identified · mapping pending",
       "reviewStatus": "SOURCE_ONLY",
       "payable": false
     },
     {
       "id": "SRC02",
-      "title": "Section 301 \u2014 2026 actions",
+      "title": "Section 301 — 2026 actions",
       "description": "The 2026 HTS archive identifies July Section 301 actions and conforming changes. Country, HTS coverage, exclusions and legal stacking require rule-level extraction and review.",
       "sourceDate": "2026-07-29",
       "sourceUrl": "https://www.usitc.gov/harmonized_tariff_information/hts/archive/list",
-      "statusLabel": "Official source identified \u00b7 mapping pending",
+      "statusLabel": "Official source identified · mapping pending",
       "reviewStatus": "SOURCE_ONLY",
       "payable": false
     },
     {
       "id": "SRC03",
-      "title": "Section 232 \u2014 pharmaceuticals",
+      "title": "Section 232 — pharmaceuticals",
       "description": "The September 28 revision identifies pharmaceutical tariff adjustments. Product, company, country, exemption and timing conditions are not yet modeled.",
       "sourceDate": "2026-09-28",
       "sourceUrl": "https://www.usitc.gov/2026_hts_revision_20",
-      "statusLabel": "Official source identified \u00b7 mapping pending",
+      "statusLabel": "Official source identified · mapping pending",
       "reviewStatus": "SOURCE_ONLY",
       "payable": false
     },
     {
       "id": "SRC04",
-      "title": "Section 232 \u2014 unmanned aircraft",
+      "title": "Section 232 — unmanned aircraft",
       "description": "The September 2 revision identifies unmanned aircraft systems and component adjustments. Product classification and Chapter 99 mappings remain to be validated.",
       "sourceDate": "2026-09-02",
       "sourceUrl": "https://www.usitc.gov/harmonized_tariff_information/hts/archive/list",
-      "statusLabel": "Official source identified \u00b7 mapping pending",
+      "statusLabel": "Official source identified · mapping pending",
       "reviewStatus": "SOURCE_ONLY",
       "payable": false
     },
     {
       "id": "SRC05",
-      "title": "Section 232 \u2014 metals and derivatives",
+      "title": "Section 232 — metals and derivatives",
       "description": "The 2026 archive lists changes to aluminum, steel and copper measures. Content-based valuation, derivative scope and legal interactions remain unmodeled.",
       "sourceDate": "2026-06-08",
       "sourceUrl": "https://www.usitc.gov/harmonized_tariff_information/hts/archive/list",
-      "statusLabel": "Official source identified \u00b7 mapping pending",
+      "statusLabel": "Official source identified · mapping pending",
       "reviewStatus": "SOURCE_ONLY",
       "payable": false
     },
@@ -59,7 +278,7 @@
       "description": "IEEPA duty collection ceased for entries from February 24, 2026 according to contemporaneous CBP reporting. Historical cases remain separate from current payable rules.",
       "sourceDate": "2026-02-24",
       "sourceUrl": "https://www.cbp.gov/trade/automated/csms",
-      "statusLabel": "Official source identified \u00b7 mapping pending",
+      "statusLabel": "Official source identified · mapping pending",
       "reviewStatus": "SOURCE_ONLY",
       "payable": false
     }

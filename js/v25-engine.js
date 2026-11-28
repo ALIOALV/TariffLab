@@ -16,7 +16,7 @@
   const unmatched=candidates.filter(r=>!matched.includes(r)).map(r=>({id:r.id,chapter99:r.chapter99,reason:r.coo!==coo?'COO_MISMATCH':date<r.effectiveFrom?'BEFORE_EFFECTIVE_DATE':'AFTER_EFFECTIVE_DATE'}));
   const groups={};for(const r of matched)(groups[r.authority||'unknown']??=[]).push(r);
   const ambiguous=Object.values(groups).some(a=>a.length>1);
-  const scenarios=matched.map(r=>({id:r.id,hts:r.hts,precision:r.precision,chapter99:r.chapter99,rate:r.rate,illustrativeAmount:Math.round(value*r.rate)/100,sourceUrl:r.sourceUrl,sourceSection:r.sourceSection,reviewStatus:r.reviewStatus}));
+  const scenarios=matched.map(r=>({id:r.id,hts:r.hts,precision:r.precision,chapter99:r.chapter99,rate:r.rate,effectiveFrom:r.effectiveFrom,effectiveThrough:r.effectiveThrough,illustrativeAmount:Math.round(value*r.rate)/100,sourceUrl:r.sourceUrl,sourceSection:r.sourceSection,reviewStatus:r.reviewStatus}));
   return {version:'2.5',input:{hts:h,coo,date,value},coverage:'PARTIAL_NOT_EXHAUSTIVE',status:ambiguous?'MULTIPLE_CANDIDATES_REVIEW':matched.length?'SOURCE_CANDIDATES_UNVERIFIED':'NO_MATCH_IN_PARTIAL_DATASET',candidates:scenarios,unmatched,ambiguous,payableAdditionalDuty:null,totalAdditionalDuty:null,requires:['Verify full HTS coverage and current effective measures','Check amendments, exclusions, Section 232 and stacking rules','Confirm valuation basis and product facts'],disclaimer:'Illustrative historical research only; a no-match result does not mean zero duty.'};
  }
  return {normalizeHTS,validDate,evaluate};

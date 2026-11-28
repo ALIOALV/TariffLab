@@ -26,8 +26,18 @@ body:not(.tl27-on) .shell #updatePanel{margin-top:0!important}
 @media(max-width:800px){body:not(.tl27-on) .shell>header{position:relative;flex-wrap:wrap}body:not(.tl27-on) .shell>nav{top:0;gap:5px}body:not(.tl27-on) .shell>nav button,body:not(.tl27-on) #tl28-advanced>summary{padding:9px!important;font-size:11px!important}#tl28-advanced{margin-left:0}#tl28-advanced[open] .tl28-menu{right:auto;left:0}}
 @media(prefers-reduced-motion:reduce){#tl28-context,body:not(.tl27-on) .shell section{animation:none!important}}
 
-/* v2.8.1: dropdown is viewport-anchored, above all workspace layers */
-#tl28-advanced[open] .tl28-menu{position:fixed!important;right:auto!important;left:var(--unused,auto);top:auto;z-index:2147483600!important;max-height:min(70vh,480px);overflow-y:auto;min-width:255px;}
-body:not(.tl27-on) .shell>nav{overflow:visible!important;}
-body:not(.tl27-on) .shell{overflow:visible!important;}
-@media(prefers-reduced-motion:reduce){#tl27-home,.shell{scroll-behavior:auto!important}}
+
+body:not(.tl27-on) .shell>nav{overflow:visible!important}
+#tl28-advanced[open] .tl28-menu{max-height:55vh;overflow-y:auto}
+#tl28-context:empty{display:none}
+#tl28-context nav{position:static;display:flex;flex-wrap:wrap;gap:.45rem;background:transparent}
+#tl28-context button{background:transparent;border:1px solid #315261;border-radius:2rem;color:#c1dedf;padding:.45rem .85rem;cursor:pointer}
+.shell section h2{scroll-margin-top:11rem}
+.catalogue-lines ul{max-height:18rem;overflow:auto;line-height:1.7}
+@media(max-width:800px){#tl28-advanced{position:static}#tl28-advanced[open] .tl28-menu{left:0;right:0;min-width:0;top:100%}}
+
+body:not(.tl27-on) .shell>nav{box-sizing:border-box;padding:10px!important}
+#tl28-home span{display:inline-block;position:relative;width:13px;height:13px;border:2px solid currentColor;border-radius:50%;margin:0 4px 2px 0}
+#tl28-home span::after{content:'';position:absolute;width:8px;height:2px;background:currentColor;transform:rotate(45deg);left:9px;top:11px}
+#tl28-context button[aria-pressed=true]{background:#1b4b50;color:#d6fffa}
+#tl28-context nav+nav{margin-top:.75rem}
