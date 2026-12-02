@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const shell=document.querySelector('.shell'),nav=shell?.querySelector(':scope > nav');if(!nav)return;
 const buttons=[...nav.querySelectorAll(':scope > button[data-tab]')];
+nav.setAttribute('aria-label','TariffLab workspace');
 const advanced=document.createElement('details');advanced.id='tl28-advanced';advanced.innerHTML='<summary>More tools ▾</summary><div class="tl28-menu"></div>';
 const menu=advanced.querySelector('.tl28-menu');
 document.addEventListener('pointerdown',event=>{
@@ -14,7 +15,9 @@ const names={simulator:'Duty Results',research:'HTS research',calc:'Costs & fees
 for(const b of buttons){const id=b.dataset.tab;b.textContent=names[id]||b.textContent;if(!primary.includes(id))menu.append(b)}
 for(const id of primary){const b=buttons.find(b=>b.dataset.tab===id);if(b)nav.append(b)}
 nav.append(advanced);
-const home=document.createElement('button');home.id='tl28-home';home.type='button';home.innerHTML='<span aria-hidden="true"></span>';home.title='Quick Search';home.setAttribute('aria-label','Quick Search');nav.insertBefore(home,nav.firstChild);
+const sourceMonitor=document.getElementById('updatePanel');
+if(sourceMonitor)document.getElementById('sources')?.append(sourceMonitor);
+const home=document.createElement('button');home.id='tl28-home';home.type='button';home.innerHTML='<span aria-hidden="true"></span>Quick search';home.title='Quick Search';home.setAttribute('aria-label','Quick Search');nav.insertBefore(home,nav.firstChild);
 home.addEventListener('click',()=>{
  document.querySelector('#tl27-back')?.click();
  const field=document.querySelector('#tl27-hts');
@@ -26,6 +29,8 @@ function update(id){
  context.replaceChildren();
  advanced.open=false;
  if(!page)return;
+ buttons.forEach(button=>{if(button.dataset.tab===id)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+ advanced.classList.toggle('tl28-tool-active',menu.contains(buttons.find(button=>button.dataset.tab===id)||null));
  if(id==='simulator')return;
  const headings=[...page.querySelectorAll('h2')].filter(h=>!h.closest('[hidden],.hidden'));
  if(headings.length<2)return;
@@ -34,7 +39,7 @@ function update(id){
  for(const heading of headings){
   const button=document.createElement('button');
   button.type='button';
-  button.textContent=heading.firstChild.textContent.trim().replace(/^\d+\s*\/\s*/, '');
+  button.textContent=(heading.firstChild?.textContent||heading.textContent).trim().replace(/^\d+\s*\/\s*/, '');
   button.addEventListener('click',()=>{
    heading.tabIndex=-1;
    heading.focus({preventScroll:true});

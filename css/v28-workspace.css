@@ -66,3 +66,49 @@ body:not(.tl27-on) .shell>nav{box-sizing:border-box;padding:10px!important}
 @media(max-width:800px) {
   #simulator .tl28-duty-layout { grid-template-columns:minmax(0,1fr); }
 }
+
+/* A consistent, compact workbench with the result as the visual focal point. */
+body:not(.tl27-on) .shell { max-width:1280px!important; }
+body:not(.tl27-on) .shell>header { position:relative; background:transparent!important; backdrop-filter:none; padding:15px 0!important; }
+body:not(.tl27-on) .shell>nav { top:0; margin-bottom:20px; border-radius:12px; background:#0c1924f5!important; gap:6px; }
+body:not(.tl27-on) .shell>nav button,
+body:not(.tl27-on) #tl28-advanced>summary { min-height:44px; border-radius:8px!important; background:#112230!important; }
+body:not(.tl27-on) .shell>nav button.active,
+body:not(.tl27-on) #tl28-advanced.tl28-tool-active>summary { color:#cffff4!important; background:#173c44!important; border-color:#69b9af!important; }
+#tl28-home { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+#tl28-home span { margin:0 5px 2px 0; flex:none; }
+#tl28-home span::after { left:8px; top:10px; width:6px; }
+#tl28-advanced>summary:focus-visible, .shell details>summary:focus-visible { outline:2px solid #88e4d7; outline-offset:3px; }
+.shell section h2 { scroll-margin-top:7rem; }
+body:not(.tl27-on) .shell .panel,
+body:not(.tl27-on) .shell .v09box,
+body:not(.tl27-on) .shell .v22panel { border-radius:15px!important; background:#10202e!important; box-shadow:none; min-width:0; }
+#simulator .tl28-duty-heading { margin-bottom:16px; }
+#simulator .tl28-duty-heading h1 { font-size:clamp(1.8rem,4.2vw,3rem); letter-spacing:-.054em; }
+#simulator .tl28-duty-layout { grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); }
+#simulator .tl28-result-panel { min-height:146px; }
+#simulator .tl28-duty-result { background:linear-gradient(130deg,#163d43,#122b37); }
+.tl28-duty-metrics > div { min-width:0; padding:10px; background:#091b2688; border:1px solid #426875; border-radius:8px; }
+.tl28-duty-metrics dd { font-variant-numeric:tabular-nums; }
+#simulator .v09box input:not([type=checkbox]),#simulator .v09box select,#simulator .v09box textarea { font-size:16px; }
+@media(max-width:800px) {
+  #simulator .tl28-duty-layout { grid-template-columns:minmax(0,1fr); }
+  body:not(.tl27-on) .shell>nav button,body:not(.tl27-on) #tl28-advanced>summary { padding:8px 10px!important; font-size:12px!important; }
+  #simulator .v09box { padding:14px; }
+  .shell section h2 { scroll-margin-top:8rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #tl28-context, body:not(.tl27-on) .shell section:not(.hidden)>.panel,
+  body:not(.tl27-on) .shell section:not(.hidden)>.v09hero { animation:none!important; }
+}
+#sources #updatePanel { margin-top:14px!important; }
+@media(max-width:540px) {
+  #simulator .v13tabs { position:static; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:6px; }
+  #simulator .v13tabs > button { white-space:normal; min-height:44px; line-height:1.3; padding:6px; font-size:12px; }
+  #simulator .tl28-duty-heading { display:block; }
+  #simulator .tl28-duty-heading p { margin-top:8px; }
+}
+@media(min-width:375px) and (max-width:800px) {
+  #simulator .tl28-duty-layout .v09form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #simulator .tl28-duty-layout .v09form .full { grid-column:1/-1; }
+}

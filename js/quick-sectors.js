@@ -76,6 +76,7 @@
     summary.textContent='Both Section 232 uses were selected. Review their interaction before calculating a subtotal.';return;
    }
    if(forcedField&&forcedField.value===''){summary.textContent='Select the forced labor treatment to calculate the subtotal.';return;}
+   if(selected.some(field=>field.value==='')){summary.textContent='Select each treatment explicitly before viewing a modeled subtotal.';return;}
    if(preference&&['JP','KR'].includes(coo)&&forcedField?.selectedIndex===1&&forced.regular!==null&&baseRate!==generalRate){
     summary.textContent='Review the Section 301 duty basis for this preference before calculating a combined rate.';return;
    }
