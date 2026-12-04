@@ -47,18 +47,23 @@ function agreementRates(special,origin){
   return rates.length===1?[{spi,name,text:rates[0],rate:dutyPercent(rates[0])}]:[];
  });
 }
-async function cataloguePreview(hts,classification){
+async function cataloguePreview(hts,classification,date){
  const chapter=hts.slice(0,2);
  if(!/^0[1-9]$|^[1-9][0-9]$/.test(chapter)||['77','99'].includes(chapter))return '<p>No bundled classification chapter for this code.</p>';
  try{
-  const response=await fetch('data/hts/'+chapter+'.json');
-  if(!response.ok)throw Error();
-  const rows=(await response.json()).filter(row=>row.hts.startsWith(hts));
+  const snap=await TariffLabHTS.lookup(hts,date);
+  classification.release=snap.release;
+  classification.offline=snap.offline;
+  const rows=snap.rows.filter(row=>row.hts.startsWith(hts));
   if(!rows.length)return '<p>No classification found in the bundled schedule.</p>';
   if(rows.length===1){
    classification.general=rows[0].general||'See schedule';
    classification.rate=dutyPercent(classification.general);
    classification.special=rows[0].special;
+  }
+  if(rows.length>1){
+   classification.otherMatches=`<details class="catalogue-lines" open><summary>Matching classifications (${rows.length})</summary><ul>${rows.map(row=>`<li><strong>${safe(row.hts)}</strong> · ${safe(row.description)} · General rate ${safe(row.general||'See schedule')}</li>`).join('')}</ul></details>`;
+   return '<p class="tl272-notice">More than one classification matches. Use a full 10-digit code for the exact published rate.</p>';
   }
   const [first,...others]=rows;
   classification.found=true;
@@ -68,7 +73,7 @@ async function cataloguePreview(hts,classification){
    <div class="tl272-classification-main"><p class="tl272-coo">HTS ${safe(first.hts)} · ${safe(first.description)}</p><div class="tl272-selected-rates" aria-live="polite"></div></div>
    <div class="tl272-base-rate" aria-live="polite"><span>General duty rate</span><strong>${safe(first.general||'See schedule')}</strong></div>
   </div>`;
- }catch{return '<p>The classification chapter could not be loaded. Run the search again to retry.</p>';}
+ }catch(error){return '<p>'+safe(error.message)+'. No base rate was applied.</p>';}
 }
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value);
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -79,14 +84,16 @@ async function quickSearch(hts,coo){
  const {date,value}=shipment;
  try{
   const classification={rate:null,otherMatches:'',found:false};
-  const catalogue=await cataloguePreview(hts,classification);
+  const catalogue=await cataloguePreview(hts,classification,date);
   if(searchId!==latestSearch)return;
   if(!quickPack){const response=await fetch('data/indexes/section301_exact_2024.json',{cache:'no-cache'});if(!response.ok)throw Error('Source index could not be loaded ('+response.status+')');quickPack=await response.json();}
   if(!window.TariffLabV25)throw Error('Research engine is unavailable');
   const result=window.TariffLabV25.evaluate({hts,coo,date,value},quickPack);
   if(searchId!==latestSearch)return;
   const matches=result.candidates||[];
-  panel.innerHTML=`<div class="tl272-head"><div><h3>Quick search results</h3><p class="tl272-coo">${safe(coo)} · Entry date ${safe(date)} · HTS 2026 Revision 21</p></div><button type="button" class="tl272-close" aria-label="Close quick results">✕</button></div>
+  panel.innerHTML=`<div class="tl272-head"><div><h3>Quick search results</h3><p class="tl272-coo">${safe(coo)} · Entry date ${safe(date)} · ${classification.release?`<a href="${safe(classification.release.source)}" target="_blank" rel="noopener">HTS ${safe(classification.release.label)}</a> (published ${safe(classification.release.published)})`:'Base HTS snapshot unavailable'}</p></div><button type="button" class="tl272-close" aria-label="Close quick results">✕</button></div>
+  ${classification.offline?'<p class="tl272-notice">Live sync feed unavailable; showing the bundled snapshot.</p>':''}
+  <p class="tl272-coo">Snapshot selected by publication date. Verify legal effective dates and additional duties separately.</p>
   <div class="tl272-primary-result">
    ${catalogue}
    ${classification.found?'':'<div class="tl272-selected-rates" aria-live="polite"></div>'}

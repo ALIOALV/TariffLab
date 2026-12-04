@@ -1,0 +1,34 @@
+name: Refresh official USITC base HTS
+on:
+  schedule:
+    - cron: '23 13 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/usitc-base-feed.yml'
+      - 'scripts/sync_usitc.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: usitc-base-feed
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and prepare snapshots
+        run: python3 scripts/sync_usitc.py
+      - name: Update the feed
+        run: |
+          git add -- data/hts-revisions
+          if git diff --cached --quiet; then
+            echo "No new publishable revision"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh official USITC base HTS feed"
+          git push origin HEAD:main
