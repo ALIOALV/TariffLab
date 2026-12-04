@@ -1,0 +1,9 @@
+# Official USITC base HTS updates
+
+The browser selects the latest synced archive snapshot published on or before the entry date (a Basic Edition cannot be used before Jan 1 of its schedule year). This is a snapshot selection rule, not a determination of a provision's legal effective date. Dates before the first built-in snapshot require a separate historical reference. Chapter 99, exclusions, fees, and legal stacking are not synchronized or approved by this process.
+
+The GitHub Pages frontend retrieves the base-data manifest and its versioned deltas from the same public repository on raw GitHub, avoiding browser cross-origin restrictions on the USITC downloads and avoiding reliance on automatic Pages rebuilds for data-only bot commits. If the live manifest is unreachable, it visibly falls back to its bundled feed. A missing or corrupted selected release never silently produces an older rate. The deployment contains Revision 21 as its immutable baseline, and verified deltas for Revisions 22 and 23. The official Chapter 1–98 ten-digit base table was unchanged across these three publications.
+
+The GitHub workflow **Refresh official USITC base HTS** runs daily and supports a manual run on main. It recognizes explicit official archive download links, checks the normalized release data, writes immutable versioned deltas and a manifest, and atomically commits the data when a release is added. Nothing is published if a download fails or validation flags a large change. If the archive layout, base data format, or classification range changes, inspect the failed workflow and update the importer. Do not edit the baseline in place: existing deltas depend on it.
+
+Regenerate/check using `python3 scripts/sync_usitc.py`. For browser regression tests, serve the project with `python3 -m http.server 8190` and run `node tests/hts-revisions.cjs` with Playwright and Chromium installed.
