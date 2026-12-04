@@ -20,7 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate and prepare snapshots
-        run: python3 scripts/sync_usitc.py
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python3 scripts/sync_usitc.py --verify-current
+          else
+            python3 scripts/sync_usitc.py
+          fi
       - name: Update the feed
         run: |
           git add -- data/hts-revisions

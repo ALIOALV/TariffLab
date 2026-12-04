@@ -6,16 +6,18 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = 'https://www.usitc.gov/harmonized_tariff_information/hts/archive/list'
+HTS_API = 'https://hts.usitc.gov/reststop/'
 BASE = '2026-r21'
 COLUMNS = ('general', 'special', 'other')
 
 def download(url, limit):
     with urlopen(Request(url, headers={'User-Agent':'TariffLab USITC revision sync'}), timeout=40) as response:
-        if not response.geturl().startswith(('https://www.usitc.gov/', 'https://usitc.gov/')):
+        if not response.geturl().startswith(('https://www.usitc.gov/', 'https://usitc.gov/', HTS_API)):
             raise ValueError('Unexpected download host')
         data = response.read(limit + 1)
         if len(data) > limit:
@@ -45,6 +47,47 @@ def discover(page):
     if newest not in out:
         raise ValueError('The newest advertised revision has no matching JSON')
     return ordered
+
+def release_name(release):
+    year, rev = release['id'].split('-r')
+    return f'{year}HTSRev{rev}' if rev != '0' else f'{year}HTSBasic'
+
+def current_name():
+    return json.loads(download(HTS_API+'currentRelease', 50_000))['name']
+
+def discover_api(raw):
+    records=json.loads(raw)
+    if not isinstance(records,list):
+        raise ValueError('Expected a USITC release list')
+    out={}
+    for row in records:
+        m=re.fullmatch(r'(20\d\d)HTS(Rev([1-9]\d*)|Basic)',row['name'])
+        if not m:
+            continue
+        year, _, rev=m.groups()
+        published=datetime.strptime(row['target'],'%m/%d/%Y').date().isoformat()
+        key=f'{year}-r{int(rev or 0)}'
+        suffix=f'revision_{rev}' if rev else 'basic_edition'
+        out[key]=dict(id=key,label=f'{year} Revision {int(rev)}' if rev else f'{year} Basic Edition',
+                      published=published,source=f'https://www.usitc.gov/sites/default/files/tata/hts/hts_{year}_{suffix}_json.json')
+    if BASE not in out:
+        raise ValueError('USITC release list lacks the baseline revision')
+    return sorted(out.values(),key=lambda r:(r['published'],r['id'][:4],int(r['id'].split('-r')[1])))
+
+def download_current(release):
+    expected=release_name(release)
+    if current_name()!=expected:
+        raise ValueError('Current USITC export cannot be assigned to a different revision')
+    raw=download(HTS_API+'exportList?from=0101&to=9999&format=JSON&styles=false',30_000_000)
+    if current_name()!=expected:
+        raise ValueError('USITC changed revisions during export; retry on the next run')
+    return raw
+
+def download_release(release):
+    try:
+        return download(release['source'],30_000_000)
+    except (URLError,TimeoutError):
+        return download_current(release)
 
 def normalized(raw):
     if not isinstance(raw,list):
@@ -80,9 +123,20 @@ def normalized(raw):
 
 def dump(obj): return json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n'
 
-def run(archive=None, inputs=None):
-    page=Path(archive).read_text() if archive else download(ARCHIVE,5_000_000).decode()
-    detected=discover(page)
+def run(archive=None, inputs=None, verify_current=False):
+    if archive:
+        detected=discover(Path(archive).read_text())
+    else:
+        try:
+            detected=discover_api(download(HTS_API+'releaseList',5_000_000))
+        except (URLError,TimeoutError,ValueError,KeyError,TypeError):
+            detected=discover(download(ARCHIVE,5_000_000).decode())
+    if verify_current:
+        name=current_name()
+        current=next((r for r in reversed(detected) if release_name(r)==name),None)
+        if not current:
+            raise ValueError('Current release missing from the USITC catalog')
+        print(f'Official current export verified: {current["label"]}, {len(normalized(json.loads(download_current(current))))} base classifications')
     baseline={}
     for file in (ROOT/'data/hts').glob('*.json'):
         for record in json.loads(file.read_text()):
@@ -101,7 +155,7 @@ def run(archive=None, inputs=None):
     for release in detected:
         if release['published'] <= '2026-10-09' or release['id'] in catalog:
             continue
-        raw=Path(inputs[release['id']]).read_bytes() if inputs and release['id'] in inputs else download(release['source'],30_000_000)
+        raw=Path(inputs[release['id']]).read_bytes() if inputs and release['id'] in inputs else download_release(release)
         official=normalized(json.loads(raw))
         updates={k:v for k,v in official.items() if baseline.get(k)!=v}
         removed=sorted(baseline.keys()-official.keys())
@@ -123,5 +177,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--archive')
     p.add_argument('--input',action='append',default=[],metavar='ID=PATH')
+    p.add_argument('--verify-current',action='store_true')
     flags=p.parse_args()
-    run(flags.archive,dict(x.split('=',1) for x in flags.input))
+    run(flags.archive,dict(x.split('=',1) for x in flags.input),flags.verify_current)
