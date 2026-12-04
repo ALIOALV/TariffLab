@@ -26,7 +26,19 @@ function go(tab,hts,coo,shipment){document.body.classList.remove('tl27-on');root
   if(shipment.mode&&$('v09Mode'))$('v09Mode').value=shipment.mode;
  }if(hts){const vals=['researchHts','v09Hts','tl26-hts'];vals.forEach(id=>{if($(id))$(id).value=hts});if($('researchCountry'))$('researchCountry').value=coo;if($('v09Country'))$('v09Country').value=coo;if($('tl26-coo'))$('tl26-coo').value=coo;}if(tab==='simulator'&&hts){$('v09Hts')?.dispatchEvent(new Event('input',{bubbles:true}));if(shipment?.value)$('v09Run')?.click();}window.scrollTo({top:0,behavior:'instant'});window.tl281AnimateIn?.(document.querySelector('.shell'),'right');}
 root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go==='sources'?'sources':b.dataset.go==='research'?'research':'simulator')));
+$('tl27-hts').addEventListener('input',e=>e.currentTarget.setCustomValidity(''));
 $('tl27-search').addEventListener('submit',async e=>{e.preventDefault();const h=$('tl27-hts').value.replace(/\D/g,'');if(![8,10].includes(h.length)){$('tl27-hts').setCustomValidity('Enter an 8- or 10-digit HTS code');$('tl27-hts').reportValidity();return}$('tl27-hts').setCustomValidity('');await quickSearch(h,$('tl27-coo').value)});
+// Escaping HTML does not validate the destination of a data-supplied link.
+const quickOfficialHosts=new Set(['www.usitc.gov','usitc.gov','hts.usitc.gov','ustr.gov','www.ustr.gov','www.cbp.gov','www.govinfo.gov','www.federalregister.gov','content.govdelivery.com']);
+function quickOfficialSource(value,label){
+ try{
+  const url=new URL(value);
+  const officialBulletin=url.hostname!=='content.govdelivery.com'||/^\/accounts\/USDHSCBP\/bulletins\/[a-f0-9]+\/?$/i.test(url.pathname);
+  if(url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&quickOfficialHosts.has(url.hostname)&&officialBulletin)
+   return '<a href="'+safe(url.href)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+'</a>';
+ }catch{}
+ return '<span>'+safe(label)+'</span>';
+}
 let quickPack=null;
 let latestSearch=0;
 // Agreement symbols in the HTS Column 1 Special subcolumn.
@@ -91,7 +103,7 @@ async function quickSearch(hts,coo){
   const result=window.TariffLabV25.evaluate({hts,coo,date,value},quickPack);
   if(searchId!==latestSearch)return;
   const matches=result.candidates||[];
-  panel.innerHTML=`<div class="tl272-head"><div><h3>Quick search results</h3><p class="tl272-coo">${safe(coo)} · Entry date ${safe(date)} · ${classification.release?`<a href="${safe(classification.release.source)}" target="_blank" rel="noopener">HTS ${safe(classification.release.label)}</a> (published ${safe(classification.release.published)})`:'Base HTS snapshot unavailable'}</p></div><button type="button" class="tl272-close" aria-label="Close quick results">✕</button></div>
+  panel.innerHTML=`<div class="tl272-head"><div><h3>Quick search results</h3><p class="tl272-coo">${safe(coo)} · Entry date ${safe(date)} · ${classification.release?`${quickOfficialSource(classification.release.source,'HTS '+classification.release.label)} (published ${safe(classification.release.published)})`:'Base HTS snapshot unavailable'}</p></div><button type="button" class="tl272-close" aria-label="Close quick results">✕</button></div>
   ${classification.offline?'<p class="tl272-notice">Live sync feed unavailable; showing the bundled snapshot.</p>':''}
   <p class="tl272-coo">Snapshot selected by publication date. Verify legal effective dates and additional duties separately.</p>
   <div class="tl272-primary-result">
@@ -104,7 +116,7 @@ async function quickSearch(hts,coo){
   <details class="tl272-evidence"><summary>Section 301 evidence</summary>
   <p class="tl272-notice">The additional-duty screen checks only ${quickPack.records.length} imported records from a 2024 USTR modification notice. It does not check the complete HTS schedule, all Section 301 lists, current exclusions or legal stacking. A missing match does not mean no tariff.</p>
   ${matches.length?matches.map(m=>`<article class="tl272-match"><div><span class="tl272-tag">Source candidate · not confirmed payable</span><h4>Chapter 99: ${safe(m.chapter99)}</h4><p>Historical reference rate: <strong>${safe(Number(m.rate).toFixed(2))}%</strong> · ${safe(m.precision)}-digit match</p><p>Effective from ${safe(m.effectiveFrom)}${m.effectiveThrough?' through '+safe(m.effectiveThrough):''}</p>
-  ${value!==''?`<p>Illustrative layer amount: <output data-amount="${safe(m.illustrativeAmount)}">${money(m.illustrativeAmount)}</output></p>`:''}<p class="tl272-note">Current applicability, exclusions, and stacking require review.</p></div>${m.sourceUrl?`<a href="${safe(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`:''}</article>`).join(''):'<div class="tl272-empty"><strong>No match in the 2024 Section 301 index.</strong><p>This is not an exemption or a zero-duty determination. Additional tariff research is required.</p></div>'}
+  ${value!==''?`<p>Illustrative layer amount: <output data-amount="${safe(m.illustrativeAmount)}">${money(m.illustrativeAmount)}</output></p>`:''}<p class="tl272-note">Current applicability, exclusions, and stacking require review.</p></div>${m.sourceUrl?`${quickOfficialSource(m.sourceUrl,'Official source ↗')}`:''}</article>`).join(''):'<div class="tl272-empty"><strong>No match in the 2024 Section 301 index.</strong><p>This is not an exemption or a zero-duty determination. Additional tariff research is required.</p></div>'}
   </details><details id="quick-measures"><summary>Other additional-duty measures to research</summary><div></div></details><div class="tl272-actions"><button class="tl27-primary" type="button" id="tl272-full">Open full duty simulator ↗</button><button class="tl27-secondary" type="button" id="tl272-research">HTS research workspace ↗</button></div>`;
   const measures=panel.querySelector('#quick-measures');
   measures.addEventListener('toggle',async()=>{
@@ -117,7 +129,7 @@ async function quickSearch(hts,coo){
     const relevant = register.measures.filter(item => !item.origins || item.origins.includes(coo));
     list.innerHTML = '<p>Source register through '+safe(register.snapshotDate)+'. These entries require separate applicability review.</p>'+
      relevant.map(item => `<article><p><strong>${safe(item.statusLabel)}</strong> ·
-      <a href="${safe(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${safe(item.title)} ↗</a></p>
+      ${quickOfficialSource(item.sourceUrl,item.title+' ↗')}</p>
       <p>${safe(item.description)}</p></article>`).join('');
     measures.dataset.loaded='true';
    }catch{list.textContent='Source register unavailable. Reopen to retry.';}
