@@ -1,0 +1,103 @@
+/* Frosted material adapted from Glisse by Kelvin Zhang (MIT; see licenses/Glisse-MIT.txt).
+   CSS only: no refraction renderer, canvas capture, scripts, or network assets. */
+:root {
+  --tl-glass-edge: #86bbb45e;
+  --tl-glass-rim: linear-gradient(145deg, #a5fff01d, #6cafe007 46%, transparent 72%);
+  --tl-glass-shadow: inset 0 1px 0 #e1fff42a, 0 12px 30px #0005;
+  --tl-glass-solid: #102334;
+  --tl-glass-blur: 14px;
+  --tl-glass-finish: saturate(1.22);
+}
+#tl27-home .tl27-content {
+  background-image: radial-gradient(ellipse at 22% 24%, #1765723c, transparent 51%),
+                    radial-gradient(ellipse at 85% 56%, #16466d46, transparent 59%);
+}
+/* Only the short-lived navigation and search surfaces use real backdrop blur.
+   Dense cards, results, input fields and the menu sit on solid material. */
+#tl27-home .tl27-search,
+#tl27-home .tl272-results,
+#tl27-home .tl27-card,
+body:not(.tl27-on) .shell > nav,
+body:not(.tl27-on) .shell .panel,
+body:not(.tl27-on) .shell .v09box,
+body:not(.tl27-on) .shell .v22panel {
+  background: var(--tl-glass-rim), var(--tl-glass-solid) !important;
+  border-color: var(--tl-glass-edge) !important;
+  box-shadow: var(--tl-glass-shadow);
+}
+#tl27-home .tl27-search {
+  border-radius: 25px;
+  --tl-glass-glint: linear-gradient(114deg, transparent 34%, #a7e9fb0c 44%,
+                        #e5fff826 49%, #99dffe10 54%, transparent 64%);
+}
+#tl27-home .tl272-results { --tl-glass-solid: #0e2231; }
+body:not(.tl27-on) .shell > nav { border: 1px solid var(--tl-glass-edge); border-radius: 17px; }
+body:not(.tl27-on) .shell > header {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#tl28-advanced[open] .tl28-menu { background: #102334; border-color: #608089; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #tl27-home .tl27-search,
+  body:not(.tl27-on) .shell > nav {
+    background: var(--tl-glass-rim), #102435e6 !important;
+    -webkit-backdrop-filter: blur(var(--tl-glass-blur)) var(--tl-glass-finish);
+    backdrop-filter: blur(var(--tl-glass-blur)) var(--tl-glass-finish);
+  }
+}
+/* One specular sweep follows intent, with an opaque reading surface behind text.
+   Animate the reflection only; never animate blur or loop in the background. */
+#tl27-home .tl27-search {
+  background: var(--tl-glass-glint) 18% 50% / 210% 100% no-repeat,
+              var(--tl-glass-rim), var(--tl-glass-solid) !important;
+  box-shadow: inset 0 1px 0 #e1fff455, inset 0 -1px 0 #b0ecff1c, 0 12px 30px #0005;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #tl27-home .tl27-search {
+    background: var(--tl-glass-glint) 18% 50% / 210% 100% no-repeat,
+                var(--tl-glass-rim), #102435dc !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference)
+       and (prefers-contrast: no-preference) and (forced-colors: none) {
+  #tl27-home .tl27-search {
+    transition: background-position 560ms cubic-bezier(.2,.65,.25,1);
+  }
+  #tl27-home .tl27-search:focus-within {
+    background-position: 76% 50%, 0% 0%, 0% 0% !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)
+       and (prefers-reduced-transparency: no-preference)
+       and (prefers-contrast: no-preference) and (forced-colors: none) {
+  #tl27-home .tl27-search:hover {
+    background-position: 76% 50%, 0% 0%, 0% 0% !important;
+  }
+}
+#tl27-home :is(button, input, select, summary, a):focus-visible,
+.shell :is(button, input, select, textarea, summary, a):focus-visible {
+  outline: 2px solid #8af7e4;
+  outline-offset: 3px;
+}
+#tl27-home .tl27-field :is(input, select) { border-color: #6c8e9a; }
+#tl27-home .tl27-field { min-width: 0; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  #tl27-home .tl27-search,
+  body:not(.tl27-on) .shell > nav {
+    background: var(--tl-glass-solid) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: #a4c3c9 !important;
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  #tl27-home .tl27-search,
+  body:not(.tl27-on) .shell > nav {
+    background: Canvas !important;
+    border-color: ButtonText !important;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
