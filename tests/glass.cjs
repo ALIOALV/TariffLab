@@ -18,7 +18,29 @@ const {chromium}=require('playwright');
    assert.match(fx,/blur\(14px\)/);
    assert(await box.evaluate(e=>{const b=e.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth}));
    const code=page.locator('#tl27-hts');
+   const styles=()=>box.evaluate(e=>{
+    const cs=getComputedStyle(e);
+    return {position:cs.backgroundPosition, image:cs.backgroundImage, duration:cs.transitionDuration};
+   });
+   const rest=await styles();
+   assert.match(rest.image,/114deg/);
+   assert.match(rest.position,/^18% 50%/);
    await code.focus();
+   assert.equal((await styles()).position,rest.position,'Reduced motion keeps the glint still');
+   if(width===1280){
+    await code.blur();
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await code.focus();
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('#tl27-search')).backgroundPosition.startsWith('76% 50%'));
+    assert.match((await styles()).duration,/0\.56s/);
+    await code.blur();
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('#tl27-search')).backgroundPosition.startsWith('18% 50%'));
+    await box.hover();
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('#tl27-search')).backgroundPosition.startsWith('76% 50%'));
+    await page.mouse.move(0,0);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await code.focus();
+   }
    assert.equal(await code.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
    await code.fill('850760009');
    await box.locator('button').click();
@@ -42,6 +64,7 @@ const {chromium}=require('playwright');
    }
    await page.emulateMedia({contrast:'more'});
    assert.equal(await box.evaluate(e=>getComputedStyle(e).backdropFilter),'none');
+   assert.equal((await styles()).image,'none','High contrast removes the specular layer');
    await page.locator('#tl272-full').click();
    await page.locator('.tl28-duty-result').getByText(/\$340\.00/).first().waitFor();
    await page.locator('#tl28-advanced summary').click();
