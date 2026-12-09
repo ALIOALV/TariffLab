@@ -63,14 +63,18 @@
   line(container,'p','Partial coverage. Check official notes for other duties, exclusions and stacking before filing.');
   for(const candidate of [...candidates].reverse()){
    const code=candidate.chapter99;
-   matches.unshift({name:code+' · Section 301',from:candidate.effectiveFrom,
-    conditions:(candidate.sourceSection||'USTR modification')+'. Check current amendments and exclusions. A matching HTS and origin do not confirm payable duty.',
+   const note31g=code==='9903.91.06';
+   matches.unshift({name:code+' · Section 301',from:candidate.effectiveFrom,note31g,
+    conditions:note31g?
+     'U.S. note 31(g) covers listed HTS subheadings of China origin from January 1, 2026. If the HTS, origin or date is different, correct the search. Do not omit the heading from a filing unless an authoritative rule changes the reporting treatment for this product and date.':
+     (candidate.sourceSection||'USTR modification')+'. Check current amendments and exclusions. A matching HTS and origin do not confirm payable duty.',
     source:'https://hts.usitc.gov/search?query='+encodeURIComponent(code),isCandidate:true,
-    choices:[[code+' · Model the referenced charge',candidate.rate],['Leave out of this estimate · verified separately',0]]});
+    choices:[[code+' · Model the referenced charge',candidate.rate],[note31g?'Compare without charge · what-if only':'Leave out of this estimate · verified separately',0]]});
   }
   if(!matches.length){line(container,'p','No match in the loaded mappings. This is not a zero-duty determination.');return;}
   const selected=[];
   const showCharges=[];
+  let note31gField;
   let unresolvedRule=false;
   let sectorField,forcedField;
   const summary=document.createElement('p');
@@ -97,7 +101,9 @@
    if(preference&&baseRate===null){summary.textContent='This special rate requires a separate calculation using the HTS rate terms.';return;}
    if(coo==='RU'||baseRate==null||candidates.length>1){summary.textContent='Combined rate requires further review.';return;}
    const total=rates.reduce((sum,rate)=>sum+rate,0);
-   summary.textContent='Modeled subtotal · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes the displayed base duty and selected layers. Fees and unmodeled duties excluded. Not a filing total.';
+   const whatIf=note31gField?.value==='0';
+   summary.textContent=(whatIf?'What-if subtotal':'Modeled subtotal')+' · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes the displayed base duty and selected layers. Fees and unmodeled duties excluded. Not a filing total.'+
+    (whatIf?' This estimate excludes 9903.91.06; no exemption or alternative filing heading is verified.':'');
   }
   for(const rule of matches){
    const card=line(container,'article','');card.className='tl272-treatment';
@@ -126,7 +132,13 @@
     ref.href='https://www.usitc.gov/2026_hts_revision_21';ref.target='_blank';ref.rel='noopener';
    }
    const field=card.querySelector('select');
-   field.add(new Option('Select shipment facts',''));
+   field.add(new Option(rule.note31g?'Not sure yet · check Note 31(g)':'Select shipment facts',''));
+   if(rule.note31g){
+    note31gField=field;
+    const guidance=line(card,'p','The what-if option changes the estimate only. It does not confirm that this heading may be omitted from an entry.');
+    guidance.id='quick-note31g-guidance';
+    field.setAttribute('aria-describedby',guidance.id);
+   }
    for(const [title,rate] of choices)field.add(new Option(title+(rule.isCandidate&&rate===0?'':' · '+rate+'%'+amount(rate)),String(rate)));
    const charge=line(selectedRates,'div','');
    charge.className='tl272-selected-rate';
@@ -136,7 +148,7 @@
    treatmentLabel.className='tl272-selected-treatment';
    showCharges.push(()=>{
     const choice=choices[field.selectedIndex-1];
-    rateLabel.textContent=!choice?'Choose a treatment':rule.isCandidate&&!choice[1]?'Not modeled':
+    rateLabel.textContent=!choice?'Choose a treatment':rule.isCandidate&&!choice[1]?(rule.note31g?'What-if only':'Not modeled'):
      choice[0].startsWith('9903.94.06')?'Reporting only':choice[1]+'%';
     treatmentLabel.textContent=choice?choice[0]+amount(choice[1]):'';
    });
