@@ -59,11 +59,20 @@
   };
   const forced=forcedLaborRule(coo,date,generalRate);
   if(forced)matches.push(forced);
-  line(container,'h4','Additional tariff treatments');
-  if(!matches.length){line(container,'p','No match in the selected auto parts, aircraft, steel and aluminum mappings. Coverage is partial.');return;}
+  line(container,'h4','Chapter 99 · Additional tariff treatments');
+  line(container,'p','Partial coverage. Check official notes for other duties, exclusions and stacking before filing.');
+  for(const candidate of [...candidates].reverse()){
+   const code=candidate.chapter99;
+   matches.unshift({name:code+' · Section 301',from:candidate.effectiveFrom,
+    conditions:(candidate.sourceSection||'USTR modification')+'. Check current amendments and exclusions. A matching HTS and origin do not confirm payable duty.',
+    source:'https://hts.usitc.gov/search?query='+encodeURIComponent(code),isCandidate:true,
+    choices:[[code+' · Model the referenced charge',candidate.rate],['Leave out of this estimate · verified separately',0]]});
+  }
+  if(!matches.length){line(container,'p','No match in the loaded mappings. This is not a zero-duty determination.');return;}
   const selected=[];
   const showCharges=[];
-  let sectorField,forcedField,previousForcedSelection;
+  let unresolvedRule=false;
+  let sectorField,forcedField;
   const summary=document.createElement('p');
   summary.className='tl272-subtotal';
   summary.setAttribute('aria-live','polite');
@@ -75,25 +84,37 @@
    if(koreanControl&&selected.slice(0,2).every(field=>Number(field.value)>0)){
     summary.textContent='Both Section 232 uses were selected. Review their interaction before calculating a subtotal.';return;
    }
-   if(forcedField&&forcedField.value===''){summary.textContent='Select the forced labor treatment to calculate the subtotal.';return;}
+   if(unresolvedRule||selected.some(field=>field.value==='')){
+    summary.textContent='Resolve all listed treatments before showing a modeled subtotal.';return;
+   }
+   if(forcedField&&sectorField&&Number(sectorField.value)>0){
+    summary.textContent='Review Section 232 and Note 52 stacking before calculating a subtotal.';return;
+   }
    if(preference&&['JP','KR'].includes(coo)&&forcedField?.selectedIndex===1&&forced.regular!==null&&baseRate!==generalRate){
     summary.textContent='Review the Section 301 duty basis for this preference before calculating a combined rate.';return;
    }
-   const rates=[baseRate,...candidates.map(item=>item.rate),...selected.map(field=>Number(field.value))];
+   const rates=[baseRate,...selected.map(field=>Number(field.value))];
    if(preference&&baseRate===null){summary.textContent='This special rate requires a separate calculation using the HTS rate terms.';return;}
    if(coo==='RU'||baseRate==null||candidates.length>1){summary.textContent='Combined rate requires further review.';return;}
    const total=rates.reduce((sum,rate)=>sum+rate,0);
-   const historicalNote=candidates.length===1?' Includes the historical Section 301 reference below.':'';
-   summary.textContent='Modeled subtotal · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes the displayed base duty and selected layers. Fees excluded.'+historicalNote;
+   summary.textContent='Modeled subtotal · '+Number(total.toFixed(3))+'%'+amount(total)+' · includes the displayed base duty and selected layers. Fees and unmodeled duties excluded. Not a filing total.';
   }
   for(const rule of matches){
    const card=line(container,'article','');card.className='tl272-treatment';
    const choices=treatments(rule,coo,date,baseRate);
    if(!choices.length){
+    unresolvedRule=true;
     line(card,'h5',rule.name);
     line(card,'p','Historical country treatment requires review.');
    }
-   if(choices.length)line(card,'label',rule.name).append(document.createElement('select'));
+   if(choices.length){
+    line(card,'label',rule.name).append(document.createElement('select'));
+    const options=line(card,'small','');
+    options.className='tl272-option-codes';
+    options.textContent=rule.isCandidate?'Source match · '+choices[0][1]+'% reference rate':
+     (rule===auto?'Options include 9903.94.06 (reporting only, no added duty).':
+      rule===forced&&choices[0]?.[1]>0?'Regular treatment: '+choices[0][0].split(' · ')[0]+' · '+choices[0][1]+'% modeled.':'');
+   }
    const details=line(card,'details','');
    line(details,'summary','Coverage and conditions');
    line(details,'p','Effective from '+rule.from+' · '+rule.conditions);
@@ -106,7 +127,7 @@
    }
    const field=card.querySelector('select');
    field.add(new Option('Select shipment facts',''));
-   for(const [title,rate] of choices)field.add(new Option(title+' · '+rate+'%'+amount(rate),String(rate)));
+   for(const [title,rate] of choices)field.add(new Option(title+(rule.isCandidate&&rate===0?'':' · '+rate+'%'+amount(rate)),String(rate)));
    const charge=line(selectedRates,'div','');
    charge.className='tl272-selected-rate';
    line(charge,'span',rule.name);
@@ -115,7 +136,8 @@
    treatmentLabel.className='tl272-selected-treatment';
    showCharges.push(()=>{
     const choice=choices[field.selectedIndex-1];
-    rateLabel.textContent=choice?choice[1]+'%':'Choose a treatment';
+    rateLabel.textContent=!choice?'Choose a treatment':rule.isCandidate&&!choice[1]?'Not modeled':
+     choice[0].startsWith('9903.94.06')?'Reporting only':choice[1]+'%';
     treatmentLabel.textContent=choice?choice[0]+amount(choice[1]):'';
    });
    selected.push(field);
@@ -128,32 +150,9 @@
      if(exemption>=0)field.selectedIndex=exemption+1;
     }
    }else if(rule===auto||rule.name==='Steel'||rule.name==='Aluminum')sectorField=field;
-   field.addEventListener('change',()=>{
-    if(forcedField&&sectorField){
-     const exemption=Array.from(forcedField.options).findIndex(option=>option.text.startsWith('9903.05.90'));
-     if(Number(sectorField.value)>0){
-      if(!forcedField.disabled)previousForcedSelection=forcedField.selectedIndex;
-      forcedField.selectedIndex=exemption;
-      forcedField.disabled=true;
-     }else if(forcedField.disabled){
-      forcedField.disabled=false;
-      forcedField.selectedIndex=previousForcedSelection;
-     }
-    }
-    update();
-   });
+   field.addEventListener('change',update);
   }
-  if(selected.length){
-   container.append(summary);
-   if(candidates.length===1){
-    const [candidate]=candidates;
-    const reference=line(container,'div','');
-    reference.className='tl272-historical-rate';
-    line(reference,'span','Historical Section 301 reference');
-    line(reference,'strong',candidate.rate+'%');
-    line(reference,'span',candidate.chapter99+' · Research reference. Verify current applicability before using this rate.');
-   }
-   update();
-  }
+  container.append(summary);
+  update();
  };
 })();
