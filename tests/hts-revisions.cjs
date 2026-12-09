@@ -35,22 +35,24 @@ const address=process.env.TARIFFLAB_URL||'http://127.0.0.1:8190/';
   await page.locator('#calculate').click();
   await page.locator('#match').getByText(/Revision 23/).waitFor();
 
-  const fake={id:'2026-r24',label:'2026 Revision 24',published:'2026-12-01',file:'2026-r24.json',records:19949,source:'https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_24_json.json'};
+  await page.goto(address);
+  assert.match(await quick('2026-12-09'),/Revision 24/);
+  const fake={id:'2026-r25',label:'2026 Revision 25',published:'2026-12-08',file:'2026-r25.json',records:19949,source:'https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_25_json.json'};
   const payload=JSON.stringify({schema:1,base:'2026-r21',revision:fake.id,removed:[],updates:{8507600090:{hts:'8507600090',general:'4.4%',special:'',other:'40%',description:'Test only',units:['No.']}}});
   fake.sha256=createHash('sha256').update(payload).digest('hex');
   await page.route('**/data/hts-revisions/manifest.json',async route=>{
    const response=await route.fetch();const json=await response.json();json.revisions.push(fake);await route.fulfill({json});
   });
-  await page.route('**/data/hts-revisions/2026-r24.json',route=>route.fulfill({body:payload,contentType:'application/json'}));
+  await page.route('**/data/hts-revisions/2026-r25.json',route=>route.fulfill({body:payload,contentType:'application/json'}));
   await page.goto(address);
-  const text=await quick('2026-12-04');
-  assert.match(text,/Revision 24/);
+  const text=await quick('2026-12-09');
+  assert.match(text,/Revision 25/);
   assert.match(text,/4\.4%/);
-  await page.unroute('**/data/hts-revisions/2026-r24.json');
-  await page.route('**/data/hts-revisions/2026-r24.json',route=>route.fulfill({body:payload+' '}));
+  await page.unroute('**/data/hts-revisions/2026-r25.json');
+  await page.route('**/data/hts-revisions/2026-r25.json',route=>route.fulfill({body:payload+' '}));
   await page.goto(address);
-  assert.match(await quick('2026-12-04'),/integrity check failed/);
+  assert.match(await quick('2026-12-09'),/integrity check failed/);
   assert.equal(await page.locator('.tl272-base-rate').count(),0);
-  console.log('PASS 21→22→23, older-date and eight-digit safeguards, simulator and calculator handoff, automatic test Rev 24, corrupted snapshot rejection');
+  console.log('PASS 21→22→23→24, older-date and eight-digit safeguards, simulator and calculator handoff, automatic test Rev 25, corrupted snapshot rejection');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

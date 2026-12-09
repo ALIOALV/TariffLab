@@ -99,13 +99,20 @@ async function quickSearch(hts,coo){
    ${classification.found?'':'<div class="tl272-selected-rates" aria-live="polite"></div>'}
    <div id="quick-spi"></div>
    <section id="quick-sectors"></section>
+   <form class="tl272-ch99-lookup" action="https://hts.usitc.gov/search" method="get" target="_blank" rel="noopener noreferrer">
+    <label>Look up any Chapter 99 heading in the official HTS
+     <input name="query" inputmode="decimal" pattern="99(?:[0-9]{6}|[0-9]{2}[.][0-9]{2}[.][0-9]{2})" maxlength="10" placeholder="9903.91.06" required>
+    </label>
+    <button class="tl27-secondary" type="submit">Open USITC lookup ↗</button>
+    <small>Opens the current official schedule. Verify the heading for your entry date.</small>
+   </form>
   </div>
   ${classification.otherMatches}
   <details class="tl272-evidence"><summary>Section 301 evidence</summary>
   <p class="tl272-notice">The additional-duty screen checks only ${quickPack.records.length} imported records from a 2024 USTR modification notice. It does not check the complete HTS schedule, all Section 301 lists, current exclusions or legal stacking. A missing match does not mean no tariff.</p>
-  ${matches.length?matches.map(m=>`<article class="tl272-match"><div><span class="tl272-tag">Source candidate · not confirmed payable</span><h4>Chapter 99: ${safe(m.chapter99)}</h4><p>Historical reference rate: <strong>${safe(Number(m.rate).toFixed(2))}%</strong> · ${safe(m.precision)}-digit match</p><p>Effective from ${safe(m.effectiveFrom)}${m.effectiveThrough?' through '+safe(m.effectiveThrough):''}</p>
+  ${matches.length?matches.map(m=>`<article class="tl272-match"><div><span class="tl272-tag">Source candidate · not confirmed payable</span><h4>Chapter 99: ${safe(m.chapter99)}</h4><p>Published notice rate: <strong>${safe(Number(m.rate).toFixed(2))}%</strong> · ${safe(m.precision)}-digit match</p><p>Effective from ${safe(m.effectiveFrom)}${m.effectiveThrough?' through '+safe(m.effectiveThrough):''}</p>
   ${value!==''?`<p>Illustrative layer amount: <output data-amount="${safe(m.illustrativeAmount)}">${money(m.illustrativeAmount)}</output></p>`:''}<p class="tl272-note">Current applicability, exclusions, and stacking require review.</p></div>${m.sourceUrl?`<a href="${safe(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`:''}</article>`).join(''):'<div class="tl272-empty"><strong>No match in the 2024 Section 301 index.</strong><p>This is not an exemption or a zero-duty determination. Additional tariff research is required.</p></div>'}
-  </details><details id="quick-measures"><summary>Other additional-duty measures to research</summary><div></div></details><div class="tl272-actions"><button class="tl27-primary" type="button" id="tl272-full">Open full duty simulator ↗</button><button class="tl27-secondary" type="button" id="tl272-research">HTS research workspace ↗</button></div>`;
+  </details><details id="quick-measures"><summary>Other additional-duty measures to research</summary><div></div></details><p class="tl272-notice">The full simulator does not carry over Quick Search’s Chapter 99 selections. Review the additional tariffs here before switching views.</p><div class="tl272-actions"><button class="tl27-primary" type="button" id="tl272-full">Open full duty simulator ↗</button><button class="tl27-secondary" type="button" id="tl272-research">HTS research workspace ↗</button></div>`;
   const measures=panel.querySelector('#quick-measures');
   measures.addEventListener('toggle',async()=>{
    if(!measures.open||measures.dataset.loaded)return;
