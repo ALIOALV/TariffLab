@@ -124,13 +124,35 @@ def normalized(raw):
 def dump(obj): return json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n'
 
 def run(archive=None, inputs=None, verify_current=False):
+    feed = ROOT / 'data/hts-revisions'
+    manifest = feed / 'manifest.json'
+    existing = json.loads(manifest.read_text())['revisions'] if manifest.exists() else []
+    catalog = {x['id']: x for x in existing}
+    for item in existing:
+        current = (feed / item['file']).read_bytes()
+        if hashlib.sha256(current).hexdigest() != item['sha256']:
+            raise ValueError('Existing feed snapshot failed its checksum')
+
     if archive:
         detected=discover(Path(archive).read_text())
     else:
         try:
             detected=discover_api(download(HTS_API+'releaseList',5_000_000))
         except (URLError,TimeoutError,ValueError,KeyError,TypeError):
-            detected=discover(download(ARCHIVE,5_000_000).decode())
+            try:
+                detected=discover(download(ARCHIVE,5_000_000).decode())
+            except (URLError,TimeoutError,ValueError,KeyError,TypeError):
+                # A successful current-release check can confirm the existing
+                # feed, but cannot replace discovery for an unknown revision.
+                name = current_name()
+                if not verify_current and existing and name == release_name(existing[-1]):
+                    print(f'Official current release matches {existing[-1]["label"]}; no new publishable revision')
+                    return
+                raise ValueError('Release list and archive unavailable; cannot safely import or verify the feed')
+    if not archive:
+        name = current_name()
+        if not detected or release_name(detected[-1]) != name:
+            raise ValueError('Official current release differs from the newest discovered release; previous feed retained')
     if verify_current:
         name=current_name()
         current=next((r for r in reversed(detected) if release_name(r)==name),None)
@@ -141,16 +163,7 @@ def run(archive=None, inputs=None, verify_current=False):
     for file in (ROOT/'data/hts').glob('*.json'):
         for record in json.loads(file.read_text()):
             baseline[record['hts']]={**{k:record[k] for k in ('hts','description','units')}, **{k:record[k] or '' for k in COLUMNS}}
-    feed=ROOT/'data/hts-revisions'
     feed.mkdir(exist_ok=True)
-    manifest=feed/'manifest.json'
-    existing=json.loads(manifest.read_text())['revisions'] if manifest.exists() else []
-    catalog={x['id']:x for x in existing}
-    for item in existing:
-        current=(feed/item['file']).read_bytes()
-        if hashlib.sha256(current).hexdigest()!=item['sha256']:
-            raise ValueError('Existing feed snapshot failed its checksum')
-
     prepared={}
     for release in detected:
         if release['published'] <= '2026-10-09' or release['id'] in catalog:
