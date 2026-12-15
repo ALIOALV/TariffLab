@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/usitc-base-feed.yml'
       - 'scripts/sync_usitc.py'
+      - 'scripts/record_hts_check.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,20 +21,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate and prepare snapshots
+        id: validate
         run: |
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             python3 scripts/sync_usitc.py --verify-current
           else
             python3 scripts/sync_usitc.py
           fi
-      - name: Update the feed
+      - name: Record the check and publish validated changes
+        if: ${{ !cancelled() && (steps.validate.outcome == 'success' || steps.validate.outcome == 'failure') }}
+        env:
+          CHECK_OUTCOME: ${{ steps.validate.outcome }}
         run: |
-          git add -- data/hts-revisions
+          python3 scripts/record_hts_check.py "$CHECK_OUTCOME"
+          if [ "$CHECK_OUTCOME" = success ]; then
+            git add -- data/hts-revisions
+          else
+            git add -- data/hts-revisions/check-status.json
+          fi
           if git diff --cached --quiet; then
-            echo "No new publishable revision"
+            echo "No feed or check-status changes"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Refresh official USITC base HTS feed"
+          git commit -m "Record USITC base HTS check"
           git push origin HEAD:main

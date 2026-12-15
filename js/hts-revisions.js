@@ -73,5 +73,22 @@ async function lookup(code,date,choice='auto'){
  }
  return {release:{...release,availableOn:availableOn(release)},rows:[...rows.values()].sort((a,b)=>a.hts.localeCompare(b.hts)),offline};
 }
-window.TariffLabHTS={catalog,lookup};
+const validStamp=s=>typeof s==='string'&&/^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(s)&&
+ Number.isFinite(Date.parse(s))&&new Date(s).toISOString().replace('.000Z','Z')===s;
+async function checkStatus(){
+ const {root,revisions,offline}=await catalog();
+ const latest=revisions.at(-1);
+ let attempt=null,success=null;
+ try{
+  const data=JSON.parse(await read(root+'check-status.json'));
+  const a=data.lastAttempt,s=data.lastSuccess;
+  if(data.schema!==1||!validStamp(a?.at)||!['success','failure'].includes(a.outcome)||
+     (s!==null&&(!validStamp(s?.at)||s.at>a.at||!revisionId(s.revision)))||
+     (a.outcome==='success'&&s?.at!==a.at)||
+     Date.parse(a.at)>Date.now()+300000)throw Error('Invalid HTS check status');
+  attempt=a;success=s;
+ }catch{/* Base snapshots still work if status is unavailable. */}
+ return {latest,attempt,success,offline};
+}
+window.TariffLabHTS={catalog,lookup,checkStatus};
 })();

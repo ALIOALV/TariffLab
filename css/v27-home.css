@@ -134,3 +134,9 @@ body.tl27-on > :not(#tl27-home):not(script):not(style){display:none!important}
 #tl27-home .tl272-ch99-lookup label { display:grid; gap:6px; }
 #tl27-home .tl272-ch99-lookup input { width:100%; max-width:22rem; box-sizing:border-box; }
 #tl27-home .tl272-ch99-lookup button { justify-self:start; }
+
+/* Keep the feed footer under Quick Search whether results are open or closed. */
+#tl27-home .tl27-search{margin-bottom:16px}
+#tl27-home .tl272-results{margin:0 0 16px}
+#tl27-home .tl27-feed-status{margin:0 0 48px;color:#b8d5de;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#tl27-home .tl27-feed-status a{color:#86e9e0;text-decoration:underline}
