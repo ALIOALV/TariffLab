@@ -1,10 +1,27 @@
 /* Selected source mappings. Each selection models one treatment for the shipment. */
 (()=>{
- const autoSource='https://www.govinfo.gov/content/pkg/FR-2025-06-30/pdf/2025-12060.pdf';
+ const autoSource='https://content.govdelivery.com/bulletins/gd/USDHSCBP-3de8cac';
+ // CBP CSMS #64916652, Attachment 2; cross-checked with USITC Note 33(g).
+ // Keep the listed 4/6/8-digit parent scope and exact 10-digit breakouts.
+ const note33gCodes=`
+  4009120020 4009220020 4009320020 4009420020 40111010 40111050 40112010 40121940 40121980 40122060
+  4013100010 4013100020 4016996010 70072151 70091000 732010 73202010 83012000 83021030 830230
+  84073100 840732 840733 840734 84082020 8409911040 8409991040 84133010 84133090 84139110
+  8413919010 8414308030 84145930 8414596540 84148005 84152000 84212300 84213200 84254900 84269100
+  8431100090 8471 84821010 8482105044 8482105048 8482200020 8482200030 8482200040 8482200061 8482200070
+  8482200081 84824000 84825000 8483101030 84831030 850132 850133 850134 850140 850151
+  850152 850710 850760 85079040 85079080 8511100000 85112000 8511300040 8511300080 85114000
+  85115000 85118020 85118060 8511906020 8511906040 85122020 85122040 85123000 85124020 85124040
+  85129020 85129060 85129070 85198120 8525601010 852721 852729 8536410005 853710 853720
+  8539100010 8539100050 85443000 87060003 87060005 87060015 87060025 8707 8707100020 8707100040
+  8707905020 8707905040 8707905060 8707905080 87081030 87081060 87082100 870822 870829 870830
+  87084011 87084070 87084075 870850 870870 870880 870891 87089360 87089375 870894
+  870895 87089953 87089955 87089958 87089968 87169050 901510 902910 9029204080 94012000
+ `.trim().split(/\s+/);
  const metalSource='https://www.whitehouse.gov/wp-content/uploads/2026/04/ANNEXES-I-A-I-B-II-III-IV.pdf';
  const aircraftSource='https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-IV.pdf';
- const auto={name:'Auto parts',codes:['85076000'],from:'2025-05-03',source:autoSource,
-  conditions:'Check passenger vehicle or light truck use. Confirm the origin and applicable U.S. note 33 provision.',
+ const auto={name:'Auto parts',codes:note33gCodes,from:'2025-05-03',source:autoSource,
+  conditions:'A match identifies a listed heading, not an auto part. If the item is not a passenger-vehicle or light-truck part, 9903.94.06 is a required 0% reporting line under Note 33(h)(ii). Covered vehicle parts require separate origin, eligibility and stacking checks.',
   choices:[['9903.94.05 · Covered vehicle part',25],['9903.94.06 · Item is not a passenger vehicle or light truck part',0]]};
  const metal=(name,codes)=>({name,codes,from:'2026-04-06',source:metalSource,
   conditions:'Selected Annex I-A articles. Verify metal origin, special treatments and amendments for the entry date before using the general full-value scenario.',
@@ -16,11 +33,17 @@
   conditions:'Confirm whether the article is for use in or with a covered unmanned aircraft or docking station under note 43(c)(1).',
   choices:[['9903.08.20 · Outside the specified UAS use',0],['9903.08.21 · Covered docking equipment, general treatment',100]]};
  const sectors=[auto,aircraft,docking,metal('Steel',['72165000']),metal('Aluminum',['7601','7604','7605','7606','7607','7608','7609'])];
- function treatments(rule,coo,date,base){
+ function treatments(rule,coo,date,base,legacyAuto,preference){
   const choices=rule.choices.slice();
   if(rule===auto){
+   const coveredReview=['Covered vehicle part · Verify the applicable 9903.94 heading',null];
+   if(!legacyAuto||(coo!=='CN'&&date<'2026-10-09')){
+    const options=[coveredReview,choices[1]];
+    if(['CA','MX'].includes(coo)&&['S','S+'].includes(preference?.spi))
+     options.push(['9903.94.06 · Confirmed USMCA-eligible auto part, excluding knock-down kits and parts compilations',0]);
+    return options;
+   }
    if(coo==='CN')return choices;
-   if(date<'2026-10-09')return [];
    const pair=euMembers.includes(coo)?[52,53]:({JP:[42,43],KR:[62,63],TW:[66,67]})[coo];
    if(pair){
     const options=[choices[1]];
@@ -32,7 +55,7 @@
     if(base!==null&&base<=10)options.push(['9903.94.32 · UK part meeting note 33(j), 10% combined',10-base]);
     return options;
    }
-   if(['CA','MX'].includes(coo))choices.push(['9903.94.06 · Qualifying USMCA part under note 33(h), excluding kits and parts compilations',0]);
+   if(['CA','MX'].includes(coo)&&['S','S+'].includes(preference?.spi))choices.push(['9903.94.06 · Qualifying USMCA part under note 33(h), excluding kits and parts compilations',0]);
   }
   if(rule===aircraft||rule===docking){
    if(coo==='GB')choices.push(['9903.08.23 · UK product meeting note 43(d) critical-component and technology origin requirements',10]);
@@ -61,7 +84,9 @@
    !(metalsReview&&['Steel','Aluminum'].includes(rule.name)));
   if(date>=semiconductor.from&&coverage.codeMatches(semiconductor.codes,hts))matches.unshift(semiconductor);
   const koreanControl=hts==='8537109170'&&coo==='KR'&&date>='2026-10-09';
-  if(koreanControl)matches.unshift(auto);
+  const legacyAuto=hts.startsWith('850760')||koreanControl;
+  const needsDualUseReview=matches.includes(auto)&&matches.includes(docking);
+  const partialAuto=!matches.includes(auto)&&date>=auto.from&&hts.length===8&&note33gCodes.some(code=>code.length===10&&code.startsWith(hts));
   const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
   const amount=rate=>value===''?'': ' · '+currency.format(Number(value)*rate/100);
   const line=(parent,tag,text)=>{
@@ -98,6 +123,7 @@
     source:'https://hts.usitc.gov/search?query='+encodeURIComponent(code),isCandidate:true,
     choices:[[code+' · Model the referenced charge',candidate.rate],[note31g?'Compare without charge · what-if only':'Leave out of this estimate · verified separately',0]]});
   }
+  if(partialAuto)line(container,'p','This eight-digit HTS contains a listed Note 33(g) breakout. Enter the full ten-digit code to verify 9903.94 reporting.');
   if(!matches.length&&!research.length){line(container,'p','No match in the loaded mappings. This is not a zero-duty determination.');return;}
   const groups={};
   if(matches.some(rule=>rule!==forced&&!rule.isCandidate))groups.sector=section('Section 232 · Product and end-use checks','quick-ch99-section232');
@@ -106,19 +132,21 @@
   const showCharges=[];
   let note31gField;
   let unresolvedRule=false;
-  let sectorField,forcedField,semiconductorField;
+  let forcedField,semiconductorField;
+  const sectorFields=[];
+  let autoField,dockingField;
   const summary=document.createElement('p');
   summary.className='tl272-subtotal';
   summary.setAttribute('aria-live','polite');
   function update(){
    showCharges.forEach(render=>render());
-   if(koreanControl&&selected.some(field=>field.value==='')){
-    summary.textContent='Select auto-parts and UAS treatments after checking the product use.';return;
+   if(selected.some(field=>field.value==='review')){
+    summary.textContent='The covered vehicle-part heading and any interactions must be verified before calculating a subtotal.';return;
    }
-   if(koreanControl&&selected.slice(0,2).every(field=>Number(field.value)>0)){
+   if(needsDualUseReview&&Number(autoField?.value)>0&&Number(dockingField?.value)>0){
     summary.textContent='Both Section 232 uses were selected. Review their interaction before calculating a subtotal.';return;
    }
-   if(unresolvedRule||selected.some(field=>field.value==='')){
+   if(partialAuto||unresolvedRule||selected.some(field=>field.value==='')){
     summary.textContent='Resolve all listed treatments before showing a modeled subtotal.';return;
    }
    if(semiconductorField&&forcedField){
@@ -135,7 +163,7 @@
     summary.textContent='Additional source checks are unresolved. A combined subtotal is not available.';
     return;
    }
-   if(forcedField&&sectorField&&Number(sectorField.value)>0){
+   if(forcedField&&sectorFields.some(field=>Number(field.value)>0||field.selectedOptions[0]?.text.includes('USMCA'))){
     summary.textContent='Review Section 232 and Note 52 stacking before calculating a subtotal.';return;
    }
    if(preference&&['JP','KR'].includes(coo)&&forcedField?.selectedIndex===1&&forced.regular!==null&&baseRate!==generalRate){
@@ -152,7 +180,7 @@
   for(const rule of matches){
    const group=rule===forced||rule.isCandidate?groups.additional:groups.sector;
    const card=line(group,'article','');card.className='tl272-treatment';
-   const choices=treatments(rule,coo,date,baseRate);
+   const choices=treatments(rule,coo,date,baseRate,legacyAuto,preference);
    if(!choices.length){
     unresolvedRule=true;
     line(card,'h5',rule.name);
@@ -174,9 +202,10 @@
    if(koreanControl&&rule===auto)line(details,'p','Potential auto-parts treatment. Confirm this classification and use under note 33(g) and (t). The modeled rate uses the selected column 1 duty rate.');
    if(!choices.length)continue;
    if(rule===semiconductor&&forced)line(details,'p','If 9903.79.01 applies, check the separate 9903.05.90 exception under Note 52(f)(7). Confirm which exception is reportable before filing.');
-   if(rule===auto&&coo!=='CN'){
-    const ref=line(details,'a','Country provisions · HTS Revision 21 ↗');
-    ref.href='https://www.usitc.gov/2026_hts_revision_21';ref.target='_blank';ref.rel='noopener';
+   if(rule===auto){
+    const ref=line(details,'a','Official Note 33 list ↗');
+    ref.href='https://content.govdelivery.com/attachments/USDHSCBP/2025/05/01/file_attachments/3248126/Attachment%202_Auto%20Parts%20HTS%20List.pdf';
+    ref.target='_blank';ref.rel='noopener';
    }
    const field=card.querySelector('select');
    field.add(new Option(rule.note31g?'Not sure yet · check Note 31(g)':'Select shipment facts',''));
@@ -186,7 +215,7 @@
     guidance.id='quick-note31g-guidance';
     field.setAttribute('aria-describedby',guidance.id);
    }
-   for(const [title,rate] of choices)field.add(new Option(title+(rule.isCandidate&&rate===0?'':' · '+rate+'%'+amount(rate)),String(rate)));
+   for(const [title,rate] of choices)field.add(new Option(title+(rate===null||rule.isCandidate&&rate===0?'':' · '+rate+'%'+amount(rate)),rate===null?'review':String(rate)));
    const charge=line(selectedRates,'div','');
    charge.className='tl272-selected-rate';
    line(charge,'span',rule.name);
@@ -196,9 +225,9 @@
    showCharges.push(()=>{
     const choice=choices[field.selectedIndex-1];
     rateLabel.textContent=!choice?'Choose a treatment':rule.isCandidate&&!choice[1]?(rule.note31g?'What-if only':'Not modeled'):
-     choice[0].startsWith('9903.94.06')?'Reporting only':
+     choice[1]===null?'Needs review':choice[0].startsWith('9903.94.06')?'Reporting only':
      (rule===semiconductor||rule===forced)&&choice[1]===0?'No added duty under this action':choice[1]+'%';
-    treatmentLabel.textContent=choice?choice[0]+amount(choice[1]):'';
+    treatmentLabel.textContent=choice?choice[0]+(choice[1]===null?'':amount(choice[1])):'';
    });
    selected.push(field);
    if(rule===forced){
@@ -210,7 +239,9 @@
      if(exemption>=0)field.selectedIndex=exemption+1;
     }
    }else if(rule===semiconductor)semiconductorField=field;
-   else if(rule===auto||rule.name==='Steel'||rule.name==='Aluminum')sectorField=field;
+   else if(rule===auto||rule.name==='Steel'||rule.name==='Aluminum')sectorFields.push(field);
+   if(rule===auto)autoField=field;
+   if(rule===docking)dockingField=field;
    field.addEventListener('change',update);
   }
   if(research.length){
