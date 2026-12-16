@@ -20,7 +20,7 @@
  `.trim().split(/\s+/);
  const metalSource='https://www.whitehouse.gov/wp-content/uploads/2026/04/ANNEXES-I-A-I-B-II-III-IV.pdf';
  const aircraftSource='https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-IV.pdf';
- const auto={name:'Auto parts',codes:note33gCodes,from:'2025-05-03',source:autoSource,
+ const auto={name:'Auto parts · 9903.94.xx',codes:note33gCodes,from:'2025-05-03',source:autoSource,
   conditions:'A match identifies a listed heading, not an auto part. If the item is not a passenger-vehicle or light-truck part, 9903.94.06 is a required 0% reporting line under Note 33(h)(ii). Covered vehicle parts require separate origin, eligibility and stacking checks.',
   choices:[['9903.94.05 · Covered vehicle part',25],['9903.94.06 · Item is not a passenger vehicle or light truck part',0]]};
  const metal=(name,codes)=>({name,codes,from:'2026-04-06',source:metalSource,
@@ -36,7 +36,8 @@
  function treatments(rule,coo,date,base,legacyAuto,preference){
   const choices=rule.choices.slice();
   if(rule===auto){
-   const coveredReview=['Covered vehicle part · Verify the applicable 9903.94 heading',null];
+   const coveredReview=[coo==='VN'?'9903.94.05 · Covered vehicle part; confirm before filing':
+    'Covered vehicle part · Check 9903.94.05 or a country-specific heading',null];
    if(!legacyAuto||(coo!=='CN'&&date<'2026-10-09')){
     const options=[coveredReview,choices[1]];
     if(['CA','MX'].includes(coo)&&['S','S+'].includes(preference?.spi))
