@@ -62,9 +62,9 @@ body:not(.tl27-on) .shell > header {
   opacity: .78;
 }
 #tl27-home .tl27-search::after {
-  background: radial-gradient(ellipse 180px 33px at 2% 0, #eafff3a1, transparent 88%),
-              radial-gradient(ellipse 152px 27px at 98% 100%, #b5eaff83, transparent 90%);
-  opacity: .53;
+  background: radial-gradient(ellipse 180px 33px at calc(2% + var(--tl-glass-scroll-shift, 0px)) 0, #eafff3a1, transparent 88%),
+              radial-gradient(ellipse 152px 27px at calc(98% - var(--tl-glass-scroll-shift, 0px)) 100%, #b5eaff83, transparent 90%);
+  opacity: var(--tl-glass-scroll-brightness, .53);
 }
 @media (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference)
        and (prefers-contrast: no-preference) and (forced-colors: none) {

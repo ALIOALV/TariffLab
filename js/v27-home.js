@@ -171,4 +171,38 @@ function showHome(){document.body.classList.add('tl27-on');root.hidden=false;doc
 homeBtn.addEventListener('click',showHome);const legacyLogo=document.querySelector('.shell .logo');if(legacyLogo){legacyLogo.style.cursor='pointer';legacyLogo.setAttribute('title','Return to TariffLab homepage');legacyLogo.setAttribute('role','button');legacyLogo.setAttribute('tabindex','0');legacyLogo.addEventListener('click',showHome);legacyLogo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showHome()}})}const style=document.createElement('style');style.textContent='body.tl27-on #tl27-back{display:none}';document.head.appendChild(style);
 addEventListener('resize',()=>{if(document.body.classList.contains('tl27-on'))resize()},{passive:true});
 if(location.hash==='#workspace'||location.hash==='#simulator'){root.hidden=true;document.body.classList.remove('tl27-on')}else showHome();
+// Scroll drives only decorative corner lighting. No scroll handler changes layout or tariff inputs.
+const glassCard=$('tl27-search');
+const staticGlass=matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
+let glassFrame=0;
+let glassLast=null;
+function drawGlassScroll(){
+ glassFrame=0;
+ if(staticGlass.matches||!document.body.classList.contains('tl27-on'))return;
+ const bounds=glassCard.getBoundingClientRect(), height=window.innerHeight;
+ if(!height||!bounds.height||bounds.bottom<0||bounds.top>height)return;
+ // Full travel takes place while the card crosses the main part of the viewport.
+ const progress=Math.max(0,Math.min(1,(height*.84-bounds.top)/(height*.85)));
+ const shift=Math.round(-14+58*progress);
+ if(shift===glassLast)return;
+ glassLast=shift;
+ glassCard.style.setProperty('--tl-glass-scroll-shift',shift+'px');
+ glassCard.style.setProperty('--tl-glass-scroll-brightness',(.48+.30*Math.sin(Math.PI*progress)).toFixed(2));
+}
+function requestGlassScroll(){
+ if(!glassFrame&&!staticGlass.matches)glassFrame=requestAnimationFrame(drawGlassScroll);
+}
+function resetGlassScroll(){
+ if(glassFrame)cancelAnimationFrame(glassFrame);
+ glassFrame=0;glassLast=null;
+ glassCard.style.removeProperty('--tl-glass-scroll-shift');
+ glassCard.style.removeProperty('--tl-glass-scroll-brightness');
+ requestGlassScroll();
+}
+if(staticGlass.addEventListener)staticGlass.addEventListener('change',resetGlassScroll);
+else if(staticGlass.addListener)staticGlass.addListener(resetGlassScroll);
+window.addEventListener('scroll',requestGlassScroll,{passive:true});
+window.addEventListener('resize',requestGlassScroll,{passive:true});
+window.addEventListener('pageshow',requestGlassScroll);
+requestGlassScroll();
 })();
