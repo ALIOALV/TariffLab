@@ -27,8 +27,9 @@ body:not(.tl27-on) .shell .v22panel {
 }
 #tl27-home .tl27-search {
   border-radius: 25px;
-  --tl-glass-glint: linear-gradient(114deg, transparent 34%, #a7e9fb0c 44%,
-                        #e5fff826 49%, #99dffe10 54%, transparent 64%);
+  position: relative;
+  isolation: isolate;
+  box-shadow: inset 0 1px 0 #d9fff337, inset 0 -1px 0 #b0ecff1c, 0 12px 30px #0005;
 }
 #tl27-home .tl272-results { --tl-glass-solid: #0e2231; }
 body:not(.tl27-on) .shell > nav { border: 1px solid var(--tl-glass-edge); border-radius: 17px; }
@@ -45,34 +46,39 @@ body:not(.tl27-on) .shell > header {
     backdrop-filter: blur(var(--tl-glass-blur)) var(--tl-glass-finish);
   }
 }
-/* One specular sweep follows intent, with an opaque reading surface behind text.
-   Animate the reflection only; never animate blur or loop in the background. */
-#tl27-home .tl27-search {
-  background: var(--tl-glass-glint) 18% 50% / 210% 100% no-repeat,
-              var(--tl-glass-rim), var(--tl-glass-solid) !important;
-  box-shadow: inset 0 1px 0 #e1fff455, inset 0 -1px 0 #b0ecff1c, 0 12px 30px #0005;
+/* Edge light stays in two opposite corners, behind the form labels and inputs. */
+#tl27-home .tl27-search::before,
+#tl27-home .tl27-search::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
 }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  #tl27-home .tl27-search {
-    background: var(--tl-glass-glint) 18% 50% / 210% 100% no-repeat,
-                var(--tl-glass-rim), #102435dc !important;
-  }
+#tl27-home .tl27-search::before {
+  background: radial-gradient(ellipse 150px 88px at 0 0, #d8fff471, #8bd9e328 53%, transparent 100%),
+              radial-gradient(ellipse 125px 68px at 100% 100%, #9cddfa54, #9cddfa17 56%, transparent 100%);
+  opacity: .78;
+}
+#tl27-home .tl27-search::after {
+  background: radial-gradient(ellipse 180px 33px at 2% 0, #eafff3a1, transparent 88%),
+              radial-gradient(ellipse 152px 27px at 98% 100%, #b5eaff83, transparent 90%);
+  opacity: .53;
 }
 @media (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference)
        and (prefers-contrast: no-preference) and (forced-colors: none) {
-  #tl27-home .tl27-search {
-    transition: background-position 560ms cubic-bezier(.2,.65,.25,1);
-  }
-  #tl27-home .tl27-search:focus-within {
-    background-position: 76% 50%, 0% 0%, 0% 0% !important;
-  }
+  #tl27-home .tl27-search::after { transition: opacity 350ms ease-out; }
+  #tl27-home .tl27-search:focus-within::after { opacity: .94; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)
        and (prefers-reduced-transparency: no-preference)
        and (prefers-contrast: no-preference) and (forced-colors: none) {
-  #tl27-home .tl27-search:hover {
-    background-position: 76% 50%, 0% 0%, 0% 0% !important;
-  }
+  #tl27-home .tl27-search:hover::after { opacity: .94; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  #tl27-home .tl27-search::before,
+  #tl27-home .tl27-search::after { content: none; }
 }
 #tl27-home :is(button, input, select, summary, a):focus-visible,
 .shell :is(button, input, select, textarea, summary, a):focus-visible {
