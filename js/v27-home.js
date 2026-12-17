@@ -129,7 +129,7 @@ async function quickSearch(hts,coo){
   <p class="tl272-notice">The additional-duty screen checks only ${quickPack.records.length} imported records from a 2024 USTR modification notice. It does not check the complete HTS schedule, all Section 301 lists, current exclusions or legal stacking. A missing match does not mean no tariff.</p>
   ${matches.length?matches.map(m=>`<article class="tl272-match"><div><span class="tl272-tag">Source candidate · not confirmed payable</span><h4>Chapter 99: ${safe(m.chapter99)}</h4><p>Published notice rate: <strong>${safe(Number(m.rate).toFixed(2))}%</strong> · ${safe(m.precision)}-digit match</p><p>Effective from ${safe(m.effectiveFrom)}${m.effectiveThrough?' through '+safe(m.effectiveThrough):''}</p>
   ${value!==''?`<p>Illustrative layer amount: <output data-amount="${safe(m.illustrativeAmount)}">${money(m.illustrativeAmount)}</output></p>`:''}<p class="tl272-note">Current applicability, exclusions, and stacking require review.</p></div>${m.sourceUrl?`<a href="${safe(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`:''}</article>`).join(''):'<div class="tl272-empty"><strong>No match in the 2024 Section 301 index.</strong><p>This is not an exemption or a zero-duty determination. Additional tariff research is required.</p></div>'}
-  </details><details id="quick-measures"><summary>Other additional-duty measures to research</summary><div></div></details><p class="tl272-notice">The full simulator does not carry over Quick Search’s Chapter 99 selections. Review the additional tariffs here before switching views.</p><div class="tl272-actions"><button class="tl27-primary" type="button" id="tl272-full">Open full duty simulator ↗</button><button class="tl27-secondary" type="button" id="tl272-research">HTS research workspace ↗</button></div>`;
+  </details><details id="quick-measures"><summary>Other additional-duty measures to research</summary><div></div></details><p class="tl272-notice">The full simulator does not carry over Quick Search’s Chapter 99 selections. Review the additional tariffs here before switching views.</p><div class="tl272-actions"><button class="tl27-primary" type="button" id="tl272-full">Open full duty simulator ↗</button><button class="tl27-secondary" type="button" id="tl272-research">Research this HTS ↗</button></div>`;
   const measures=panel.querySelector('#quick-measures');
   measures.addEventListener('toggle',async()=>{
    if(!measures.open||measures.dataset.loaded)return;
@@ -172,7 +172,19 @@ async function quickSearch(hts,coo){
   renderTreatments();
   panel.querySelector('.tl272-close').addEventListener('click',()=>{panel.hidden=true});
   panel.querySelector('#tl272-full').addEventListener('click',()=>go('simulator',hts,coo,shipment));
-  panel.querySelector('#tl272-research').addEventListener('click',()=>go('research',hts,coo,shipment));
+  panel.querySelector('#tl272-research').addEventListener('click',()=>{
+   go('research',hts,coo,shipment);
+   const heading=document.querySelector('#research h1');
+   if(heading){
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+   }
+   if(hts.length===10)$('researchLookup').click();
+   else{
+    $('researchHts').dispatchEvent(new Event('change',{bubbles:true}));
+    $('researchResult').textContent='Add the final two digits to run a 10-digit HTS lookup here.';
+   }
+  });
  }catch(err){if(searchId!==latestSearch)return;panel.innerHTML='<p class="tl272-error">Quick research is unavailable: '+safe(err.message)+'. You can still use the full workspace.</p><button class="tl27-secondary" type="button" id="tl272-fallback">Open simulator ↗</button>';panel.querySelector('#tl272-fallback').addEventListener('click',()=>go('simulator',hts,coo,shipment));}
  panel.scrollIntoView({behavior:reduced?'instant':'smooth',block:'nearest'});
 }
