@@ -18,6 +18,42 @@
   87084011 87084070 87084075 870850 870870 870880 870891 87089360 87089375 870894
   870895 87089953 87089955 87089958 87089968 87169050 901510 902910 9029204080 94012000
  `.trim().split(/\s+/);
+ // Catalog reference only: USITC 2026 Revision 24, 9903.94.01–.69.
+ // A combined rate includes the applicable Column 1 rate, not an extra layer.
+ const autoRateReference=[
+  ["01","General vehicles","+25% additional",true],
+  ["02","Note 33(c) vehicle treatment","0% added; base rate still applies",true],
+  ["03","Qualifying vehicles, non-U.S. content","+25% on non-U.S. content only",true],
+  ["04","Note 33(e) vehicle treatment","0% added; base rate still applies",true],
+  ["05","General covered auto parts","+25% additional",false],
+  ["06","Non-auto reporting or qualifying USMCA","0% added; base rate still applies",false],
+  ["07","Self-certified auto parts","+25% additional",false],
+  ["31","UK vehicles","+7.5% additional",true],
+  ["32","UK listed auto parts","10% combined with Column 1",false],
+  ["33","UK self-certified auto parts","10% combined with Column 1",false],
+  ["40","Japan vehicles","0% added; base rate still applies",true],
+  ["41","Japan vehicles","15% combined with Column 1",true],
+  ["42","Japan listed auto parts","0% added; base rate still applies",false],
+  ["43","Japan listed auto parts","15% combined with Column 1",false],
+  ["44","EU self-certified auto parts","0% added; base rate still applies",false],
+  ["45","EU self-certified auto parts","15% combined with Column 1",false],
+  ["50","EU vehicles","0% added; base rate still applies",true],
+  ["51","EU vehicles","15% combined with Column 1",true],
+  ["52","EU listed auto parts","0% added; base rate still applies",false],
+  ["53","EU listed auto parts","15% combined with Column 1",false],
+  ["54","Japan self-certified auto parts","0% added; base rate still applies",false],
+  ["55","Japan self-certified auto parts","15% combined with Column 1",false],
+  ["60","South Korea vehicles","0% added; base rate still applies",true],
+  ["61","South Korea vehicles","15% combined with Column 1",true],
+  ["62","South Korea listed auto parts","0% added; base rate still applies",false],
+  ["63","South Korea listed auto parts","15% combined with Column 1",false],
+  ["64","South Korea self-certified auto parts","0% added; base rate still applies",false],
+  ["65","South Korea self-certified auto parts","15% combined with Column 1",false],
+  ["66","Taiwan listed auto parts","0% added; base rate still applies",false],
+  ["67","Taiwan listed auto parts","15% combined with Column 1",false],
+  ["68","Taiwan self-certified auto parts","0% added; base rate still applies",false],
+  ["69","Taiwan self-certified auto parts","15% combined with Column 1",false]
+ ];
  const metalSource='https://www.whitehouse.gov/wp-content/uploads/2026/04/ANNEXES-I-A-I-B-II-III-IV.pdf';
  const aircraftSource='https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-IV.pdf';
  const auto={name:'Auto parts · 9903.94.xx',codes:note33gCodes,from:'2025-05-03',source:autoSource,
@@ -36,7 +72,7 @@
  function treatments(rule,coo,date,base,legacyAuto,preference){
   const choices=rule.choices.slice();
   if(rule===auto){
-   const coveredReview=[coo==='VN'?'9903.94.05 · Covered vehicle part; confirm before filing':
+   const coveredReview=[coo==='VN'?'9903.94.05 · Covered vehicle part; +25% reference, verify':
     'Covered vehicle part · Check 9903.94.05 or a country-specific heading',null];
    if(!legacyAuto||(coo!=='CN'&&date<'2026-10-09')){
     const options=[coveredReview,choices[1]];
@@ -207,6 +243,33 @@
     const ref=line(details,'a','Official Note 33 list ↗');
     ref.href='https://content.govdelivery.com/attachments/USDHSCBP/2025/05/01/file_attachments/3248126/Attachment%202_Auto%20Parts%20HTS%20List.pdf';
     ref.target='_blank';ref.rel='noopener';
+   }
+   if(rule===auto){
+    const refPanel=line(card,'details','');
+    line(refPanel,'summary','All 9903.94 headings and rates · Reference only');
+    line(refPanel,'p','USITC 2026 Revision 24. These published rates are not filtered by shipment facts or historical entry date. Browsing this list does not change your estimate.');
+    const label=line(refPanel,'label','9903.94 reference rates');
+    const selector=document.createElement('select');
+    selector.setAttribute('aria-label','9903.94 reference rates');
+    label.append(selector);
+    selector.add(new Option('Choose a heading to inspect',''));
+    for(const [title,isVehicle] of [['Auto parts and reporting',false],['Complete vehicles only',true]]){
+     const group=document.createElement('optgroup');group.label=title;
+     for(const [suffix,name,rate,vehicle] of autoRateReference.filter(row=>row[3]===isVehicle))
+      group.append(new Option('9903.94.'+suffix+' · '+name+' · '+rate,suffix));
+     selector.append(group);
+    }
+    const chosen=line(refPanel,'p','');
+    chosen.setAttribute('aria-live','polite');
+    const link=line(refPanel,'a','USITC Revision 24 ↗');
+    link.target='_blank';link.rel='noopener noreferrer';
+    link.href='https://www.usitc.gov/2026_hts_revision_24';
+    selector.addEventListener('change',()=>{
+     const row=autoRateReference.find(item=>item[0]===selector.value);
+     chosen.textContent=row?'9903.94.'+row[0]+' · '+row[1]+' · '+row[2]+'. Verify Note 33 conditions before filing.':'';
+     link.textContent=row?'Official heading ↗':'USITC Revision 24 ↗';
+     link.href=row?'https://hts.usitc.gov/search?query=9903.94.'+row[0]:'https://www.usitc.gov/2026_hts_revision_24';
+    });
    }
    const field=card.querySelector('select');
    field.add(new Option(rule.note31g?'Not sure yet · check Note 31(g)':'Select shipment facts',''));
