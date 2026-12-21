@@ -1,0 +1,14 @@
+#research .entry-lab {border-color:#376662}
+#research .entry-lab-label {color:#92e6d7;font-size:.72rem;letter-spacing:.14em;font-weight:750}
+#research .entry-lab h2 {margin:.35rem 0}
+#research .entry-lab summary {padding:.8rem 0;cursor:pointer;color:#a5f0e1;font-weight:700}
+#research .entry-lab-case, #research .entry-lab-feedback {background:#0c1b2b;border:1px solid #405e70;border-radius:.75rem;padding:.8rem 1rem;line-height:1.55;margin:.7rem 0}
+#research .entry-lab-case p, #research .entry-lab-feedback p {margin:.25rem 0}
+#research .entry-lab fieldset {min-inline-size:0;border:1px solid #405e70;border-radius:.75rem;margin:1rem 0;padding:.55rem .8rem}
+#research .entry-lab legend {font-weight:650;padding:0 .3rem;max-width:100%}
+#research .entry-lab label {display:flex;align-items:center;gap:.65rem;color:#dbeaf1;min-height:44px;padding:.3rem;margin:0;cursor:pointer}
+#research .entry-lab input[type=radio] {width:1.125rem;height:1.125rem;margin:0;flex:none;accent-color:#72eed8}
+#research .entry-lab-feedback li {margin:.35rem 0}
+#research .entry-lab-source a {color:#9be9e3}
+#research .entry-lab :is(summary,button,input,a):focus-visible, #research .entry-lab-feedback:focus {outline:2px solid #97f5e1;outline-offset:3px}
+#research .entry-lab [hidden] {display:none}
