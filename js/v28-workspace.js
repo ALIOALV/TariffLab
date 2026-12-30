@@ -9,8 +9,8 @@ document.addEventListener('pointerdown',event=>{
 advanced.addEventListener('keydown',event=>{
  if(event.key==='Escape'){advanced.open=false;advanced.querySelector('summary').focus();}
 });
-const primary=['simulator','research','calc','sources'];
-const names={simulator:'Duty Results',research:'HTS research',calc:'Costs & fees',sources:'Sources',compliance:'Origin & PGA',pgaMatrix:'PGA matrix',batch:'Batch analysis',datasets:'HTS datasets'};
+const primary=['simulator','research','intelligence','calc','sources'];
+const names={simulator:'Duty Results',research:'HTS research',calc:'Costs & fees',intelligence:'Trade Intelligence',sources:'Sources',compliance:'Origin & PGA',pgaMatrix:'PGA matrix',batch:'Batch analysis',datasets:'HTS datasets'};
 for(const b of buttons){const id=b.dataset.tab;b.textContent=names[id]||b.textContent;if(!primary.includes(id))menu.append(b)}
 for(const id of primary){const b=buttons.find(b=>b.dataset.tab===id);if(b)nav.append(b)}
 nav.append(advanced);
