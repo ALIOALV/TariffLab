@@ -1,0 +1,76 @@
+[
+  {
+    "id": "cbp-70746295",
+    "group": "official",
+    "source": "CBP CSMS",
+    "title": "2027 HTS changes scheduled for January 1",
+    "program": "HTS revision",
+    "status": "Confirmed scheduled update",
+    "published": "2026-12-23",
+    "effective": "2027-01-01",
+    "summary": "CBP announced HSU 2631, covering year-end HTS updates. Verify the new schedule and applicable entry date before filing.",
+    "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/43780b7",
+    "reference": "CSMS #70746295",
+    "reviewUntil": "2027-01-31"
+  },
+  {
+    "id": "ustr-colombia-framework-2026-12-16",
+    "group": "watch",
+    "source": "USTR",
+    "title": "U.S.–Colombia reciprocal trade framework announced",
+    "program": "Trade agreement",
+    "status": "Policy announcement",
+    "published": "2026-12-16",
+    "effective": null,
+    "summary": "The governments announced a framework for a trade agreement. It is not a substitute for implementing tariff instructions.",
+    "url": "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/december/fact-sheet-united-states-and-colombia-reach-framework-agreement-reciprocal-trade",
+    "reference": "USTR fact sheet",
+    "reviewUntil": "2027-01-15",
+    "media": {
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/autos-transportation/us-colombia-tie-up-trade-deal-easing-tariffs-key-exports-2026-12-16/",
+      "reviewed": "2026-12-30",
+      "published": "2026-12-16"
+    }
+  },
+  {
+    "id": "fr-2026-26454",
+    "group": "watch",
+    "source": "Bureau of Industry and Security",
+    "title": "Section 232 national security investigation of imports of batteries: comment period extended",
+    "program": "Section 232",
+    "status": "Investigation / comment period",
+    "published": "2026-12-29",
+    "effective": null,
+    "summary": "Commerce extended the public comment period for its investigation into battery and derivative imports. No additional tariff is established by this comment-period notice.",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/pdf/2026-26454.pdf",
+    "reference": "2026-26454",
+    "reviewUntil": "2027-01-31",
+    "media": {
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us/us-opens-tariff-probes-into-imported-batteries-storage-systems-2026-12-11/",
+      "reviewed": "2026-12-30",
+      "published": "2026-12-11"
+    }
+  },
+  {
+    "id": "fr-2026-25558",
+    "group": "watch",
+    "source": "USTR",
+    "title": "Section 301 determination concerning Mexico’s manufacturing sectors",
+    "program": "Section 301",
+    "status": "Investigation determination",
+    "published": "2026-12-16",
+    "effective": null,
+    "summary": "USTR published its determination in the Mexican excess-capacity investigation. Potential further action should be monitored separately from currently applicable duties.",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-16/pdf/2026-25558.pdf",
+    "reference": "2026-25558",
+    "reviewUntil": "2027-01-15",
+    "media": {
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/autos-transportation/us-calls-mexicos-manufacturing-practices-unreasonable-actionable-under-trade-2026-12-12/",
+      "reviewed": "2026-12-30",
+      "published": "2026-12-12"
+    }
+  }
+]

@@ -1,0 +1,34 @@
+name: Refresh verified trade intelligence
+on:
+  schedule:
+    - cron: '37 */4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/trade-intelligence.yml'
+      - 'scripts/refresh_trade_intelligence.py'
+      - 'data/trade-intelligence/curated.json'
+permissions:
+  contents: write
+concurrency:
+  group: trade-intelligence-feed
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate government notices
+        run: python3 scripts/refresh_trade_intelligence.py
+      - name: Publish only the verified notice index
+        run: |
+          git add -- data/trade-intelligence/feed.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh verified trade intelligence"
+          git pull --rebase origin main
+          git push origin HEAD:main

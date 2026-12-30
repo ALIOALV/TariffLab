@@ -1,0 +1,60 @@
+/* Scoped to Trade Intelligence. No calculator styling changes. */
+.tl27-news-link{display:inline-block;margin:.35rem .3rem 0 0;color:#a1e9de;border:1px solid #37636b;background:#142d39;font-size:12px;padding:6px 10px}
+#intelligence{--ti-border:#304858;--ti-bg:#101f2d;--ti-text:#e9f2fa;--ti-muted:#a9becd;color:var(--ti-text)}
+#intelligence *{box-sizing:border-box;min-width:0}
+#intelligence .ti-hero{padding:clamp(18px,3vw,34px);border:1px solid var(--ti-border);border-radius:20px;background:linear-gradient(115deg,#183747,#122333 66%);margin-bottom:16px}
+#intelligence .ti-kicker{color:#90e3d8;font-size:11px;font-weight:800;letter-spacing:.14em}
+#intelligence h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.04em;margin:12px 0 9px;line-height:1.12}
+#intelligence p{font-size:13px;line-height:1.6;color:var(--ti-muted);margin:6px 0}
+#intelligence .ti-statusline{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:20px;padding-top:14px;border-top:1px solid #42616e;flex-wrap:wrap}
+#intelligence .ti-statusline span{color:#d0e4ed;font-size:13px;line-height:1.4}
+#intelligence .ti-sources{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#intelligence .ti-source-chip{border:1px solid #42616e;border-radius:6px;padding:6px 8px;color:#bcd1dc;font-size:11px}
+#intelligence .ti-source-chip[data-state="ok"]{border-color:#427b73;color:#9be8d8}
+#intelligence .ti-source-chip[data-state="partial"],#intelligence .ti-source-chip[data-state="failed"]{border-color:#816d46;color:#f1d392}
+#intelligence .ti-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end;padding:15px 0;margin-bottom:16px}
+#intelligence .ti-filters label{margin:0}
+#intelligence .ti-filters input,#intelligence .ti-filters select{margin-top:6px}
+#intelligence .ti-section{margin:0 0 24px;border:1px solid var(--ti-border);background:#101c29;border-radius:18px;padding:clamp(14px,2vw,22px)}
+#intelligence .ti-sectionhead{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}
+#intelligence .ti-sectionhead h2{font-size:clamp(19px,2.6vw,26px);margin:7px 0 3px;letter-spacing:-.02em}
+#intelligence .ti-count{white-space:nowrap;background:#1a3041;border:1px solid #39556b;border-radius:999px;padding:5px 10px;font-size:11px;color:#c2d2df}
+#intelligence .ti-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#intelligence .ti-card{border-radius:12px;background:#142534;border:1px solid #385162;padding:14px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+#intelligence .ti-card.ti-priority{border-color:#508a87;background:linear-gradient(135deg,#193b44,#152736);box-shadow:inset 3px 0 #76d6c5}
+#intelligence .ti-meta{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;color:#b8cbd9;font-size:11px}
+#intelligence .ti-badge{padding:4px 7px;background:#1b484b;color:#b5f7e8;border:1px solid #548f8c;border-radius:5px;font-weight:650}
+#intelligence .ti-watch .ti-badge{background:#453720;color:#f1d99c;border-color:#86744a}
+#intelligence .ti-card h3{font-size:16px;line-height:1.38;letter-spacing:-.01em;margin:0}
+#intelligence .ti-card p{margin:0}
+#intelligence .ti-dates{font-size:11px;color:#b7c9d5;line-height:1.5}
+#intelligence .ti-links{display:flex;flex-wrap:wrap;gap:9px 15px;margin-top:auto;padding-top:7px;border-top:1px solid #345062;font-size:12px}
+#intelligence .ti-links a{color:#91e2d5;font-weight:650;text-decoration:none}
+#intelligence .ti-links a:hover{text-decoration:underline}
+#intelligence .ti-empty{padding:14px;color:#b9cbd8;border:1px dashed #385162;border-radius:9px;grid-column:1/-1}
+#intelligence button[id$="-more"]{display:block;margin:16px auto 0}
+#intelligence button[hidden]{display:none!important}
+#intelligence .ti-method{border:1px solid var(--ti-border);padding:16px;border-radius:12px}
+#intelligence .ti-method summary{color:#a1dfd7;font-weight:600}
+@media (max-width:760px){#intelligence .ti-grid{grid-template-columns:minmax(0,1fr)}#intelligence .ti-filters{grid-template-columns:1fr 1fr}#intelligence .ti-filters label:first-child{grid-column:1/-1}#intelligence .ti-sectionhead{flex-wrap:wrap}#intelligence .ti-hero{border-radius:15px}}
+/* The news feed has its own source checks; keep existing HTS monitor on all other tabs. */
+body:has(.shell>#intelligence:not(.hidden)) .shell>#updatePanel{display:none!important}
+#intelligence .ti-hero{padding:clamp(16px,2vw,24px);margin-bottom:8px}
+#intelligence .ti-statusline{margin-top:12px;padding-top:10px}
+#intelligence .ti-filters{padding:10px 0;margin-bottom:8px}
+body:has(.shell>#intelligence:not(.hidden)) #tl28-context{display:none}
+#intelligence .ti-hero-links{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:11px}
+#intelligence .ti-source-detail{font-size:12px;color:#a8dad7;padding-top:7px}
+#intelligence .ti-hero-links button{padding:6px 10px;background:#193748;border-color:#3d6474;font-size:12px;white-space:nowrap}
+#intelligence .ti-hero h1{font-size:clamp(25px,3vw,38px);margin:7px 0}
+#intelligence .ti-filters {margin-top:0}
+@media(max-width:760px){
+ #intelligence .ti-statusline{gap:6px;align-items:center;flex-wrap:nowrap}
+ #intelligence .ti-statusline span{font-size:11px}
+ #intelligence .ti-statusline button{font-size:11px;padding:6px 8px;white-space:nowrap}
+ #intelligence .ti-hero p{font-size:12px}
+ #intelligence .ti-sectionhead{margin-bottom:10px}
+ #intelligence .ti-sectionhead p{font-size:12px}
+}
+#intelligence .ti-statusline span{flex:1 1 0;min-width:0}
+#intelligence .ti-statusline button{flex:0 0 auto}
