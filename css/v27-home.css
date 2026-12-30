@@ -140,3 +140,37 @@ body.tl27-on > :not(#tl27-home):not(script):not(style){display:none!important}
 #tl27-home .tl272-results{margin:0 0 16px}
 #tl27-home .tl27-feed-status{margin:0 0 48px;color:#b8d5de;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 #tl27-home .tl27-feed-status a{color:#86e9e0;text-decoration:underline}
+
+/* Home scroll guidance: a single, accessible cue, separate from the full workspace CTA. */
+#tl27-home .tl27-hero > .tl27-scroll-guide {
+  position:relative; z-index:3; margin-top:clamp(14px,3vh,28px);
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  width:max-content; min-width:44px; min-height:44px; max-width:100%;
+  padding:8px 16px; border:0; border-radius:12px; background:transparent;
+  color:#b9d4dc; text-align:center; text-transform:none;
+}
+#tl27-home .tl27-scroll-label {
+  font-size:11px; line-height:1.4; font-weight:750; letter-spacing:.13em; text-transform:uppercase;
+}
+#tl27-home .tl27-scroll-arrows { display:block; color:#83f2dc; line-height:0; }
+#tl27-home .tl27-scroll-arrows path {
+  stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+  animation:tl27-scroll-flow 1.55s .55s 2 both;
+}
+#tl27-home .tl27-scroll-arrows path:nth-child(2) { animation-delay:.75s; }
+#tl27-home .tl27-scroll-guide:hover { color:#e8fffa; }
+#tl27-home .tl27-scroll-guide:hover svg { filter:drop-shadow(0 0 5px #83f2dc90); }
+#tl27-home #tl27-discover { scroll-margin-top:16px; }
+#tl27-home #tl27-search-heading:focus-visible { outline:2px solid #a7ffef; outline-offset:5px; border-radius:3px; }
+@keyframes tl27-scroll-flow {
+  0%,100% { opacity:.72; transform:translateY(0); }
+  45% { opacity:1; transform:translateY(4px); }
+  75% { opacity:.35; transform:translateY(7px); }
+}
+@media(max-width:760px) {
+  #tl27-home .tl27-hero > .tl27-scroll-guide { margin-top:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #tl27-home .tl27-scroll-arrows path { animation:none!important; }
+  html:has(body.tl27-on),body.tl27-on { scroll-behavior:auto!important; }
+}
