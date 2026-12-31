@@ -26,9 +26,9 @@ class FeedStatusTest(unittest.TestCase):
 
     def test_discovery_failure_can_confirm_but_not_import(self):
         with patch.object(sync_usitc, 'download', side_effect=URLError('blocked')), \
-             patch.object(sync_usitc, 'current_name', return_value='2026HTSRev24') as current:
+             patch.object(sync_usitc, 'current_name', return_value='2027HTSBasic') as current:
             sync_usitc.run()
-            current.return_value = '2026HTSRev25'
+            current.return_value = '2027HTSRev1'
             with self.assertRaisesRegex(ValueError, 'cannot safely import'):
                 sync_usitc.run()
 

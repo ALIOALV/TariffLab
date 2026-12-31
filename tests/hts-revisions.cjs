@@ -37,6 +37,22 @@ const address=process.env.TARIFFLAB_URL||'http://127.0.0.1:8190/';
 
   await page.goto(address);
   assert.match(await quick('2026-12-09'),/Revision 24/);
+  // The new Basic Edition is effective Jan 1, never Dec 31.
+  assert.match(await quick('2026-12-31'),/2026 Revision 24/);
+  const year2027=await quick('2027-01-01');
+  assert.match(year2027,/2027 Basic Edition/);
+  assert.match(year2027,/3\.4%/);
+  assert.match(year2027,/9903\.91\.06/);
+  // Official statistical breakout: parsley old code is retired; new code starts Jan 1.
+  assert.match(await quick('2026-12-31','0712906500'),/3\.8%/);
+  assert.match(await quick('2027-01-01','0712906500'),/No classification found/);
+  assert.match(await quick('2026-12-31','0712906520'),/No classification found/);
+  assert.match(await quick('2027-01-01','0712906520'),/Certified organic/);
+  await quick('2027-01-01');
+  await page.locator('#tl272-full').click();
+  await page.getByText('2027 Basic Edition · published 2027-01-01',{exact:true}).waitFor();
+  await page.goto(address);
+
   const fake={id:'2026-r25',label:'2026 Revision 25',published:'2026-12-08',file:'2026-r25.json',records:19949,source:'https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_25_json.json'};
   const payload=JSON.stringify({schema:1,base:'2026-r21',revision:fake.id,removed:[],updates:{8507600090:{hts:'8507600090',general:'4.4%',special:'',other:'40%',description:'Test only',units:['No.']}}});
   fake.sha256=createHash('sha256').update(payload).digest('hex');
