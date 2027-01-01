@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T13:10:24Z",
+  "generatedAt": "2027-01-01T22:26:36Z",
   "sources": {
     "usitc": {
-      "lastAttempt": "2027-01-01T13:10:24Z",
+      "lastAttempt": "2027-01-01T22:26:36Z",
       "lastSuccess": "2026-12-30T04:45:31Z",
       "state": "failed",
       "withheld": 0
     },
     "federal-register": {
-      "lastAttempt": "2027-01-01T13:10:24Z",
-      "lastSuccess": "2027-01-01T13:10:24Z",
+      "lastAttempt": "2027-01-01T22:26:36Z",
+      "lastSuccess": "2027-01-01T22:26:36Z",
       "state": "ok",
       "withheld": 0
     },
     "ustr": {
-      "lastAttempt": "2027-01-01T13:10:24Z",
+      "lastAttempt": "2027-01-01T22:26:36Z",
       "lastSuccess": "2026-12-31T16:43:33Z",
       "state": "failed",
       "withheld": 0
     },
     "curated": {
-      "lastAttempt": "2027-01-01T13:10:24Z",
-      "lastSuccess": "2027-01-01T13:10:24Z",
+      "lastAttempt": "2027-01-01T22:26:36Z",
+      "lastSuccess": "2027-01-01T22:26:36Z",
       "state": "ok",
       "withheld": 0
     }
@@ -43,7 +43,7 @@
       "reviewUntil": "2027-01-31",
       "feed": "curated",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z"
+      "verifiedAt": "2027-01-01T22:26:36Z"
     },
     {
       "id": "itc-2026-r24",
@@ -74,7 +74,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-28/pdf/2026-26229.pdf",
       "reference": "2026-26229",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -90,7 +90,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25491.pdf",
       "reference": "2026-25491",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -106,7 +106,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-08/pdf/2026-24863.pdf",
       "reference": "2026-24863",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-07/pdf/2026-24712.pdf",
       "reference": "2026-24712",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -138,7 +138,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/pdf/2026-24600.pdf",
       "reference": "2026-24600",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -154,7 +154,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26499.pdf",
       "reference": "2026-26499",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -170,7 +170,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/pdf/2026-26382.pdf",
       "reference": "2026-26382",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -186,7 +186,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/pdf/2026-26372.pdf",
       "reference": "2026-26372",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-28/pdf/2026-26341.pdf",
       "reference": "2026-26341",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-28/pdf/2026-26339.pdf",
       "reference": "2026-26339",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -234,7 +234,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-23/pdf/2026-26097.pdf",
       "reference": "2026-26097",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -250,7 +250,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-23/pdf/2026-26095.pdf",
       "reference": "2026-26095",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -266,7 +266,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-23/pdf/2026-26089.pdf",
       "reference": "2026-26089",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -282,7 +282,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-23/pdf/2026-26088.pdf",
       "reference": "2026-26088",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -298,7 +298,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25920.pdf",
       "reference": "2026-25920",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -314,7 +314,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25919.pdf",
       "reference": "2026-25919",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -330,7 +330,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25918.pdf",
       "reference": "2026-25918",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -346,7 +346,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25916.pdf",
       "reference": "2026-25916",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -362,7 +362,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-18/pdf/2026-25748.pdf",
       "reference": "2026-25748",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -378,7 +378,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25716.pdf",
       "reference": "2026-25716",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -394,7 +394,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25714.pdf",
       "reference": "2026-25714",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -410,7 +410,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-16/pdf/2026-25623.pdf",
       "reference": "2026-25623",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -426,7 +426,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-16/pdf/2026-25622.pdf",
       "reference": "2026-25622",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -442,7 +442,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-14/pdf/2026-25374.pdf",
       "reference": "2026-25374",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -458,7 +458,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-14/pdf/2026-25276.pdf",
       "reference": "2026-25276",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -474,7 +474,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/pdf/2026-25147.pdf",
       "reference": "2026-25147",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -490,7 +490,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-10/pdf/2026-25126.pdf",
       "reference": "2026-25126",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -506,7 +506,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-10/pdf/2026-25125.pdf",
       "reference": "2026-25125",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -522,7 +522,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-10/pdf/2026-25114.pdf",
       "reference": "2026-25114",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -538,7 +538,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-09/pdf/2026-24988.pdf",
       "reference": "2026-24988",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -562,7 +562,7 @@
       },
       "feed": "curated",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z"
+      "verifiedAt": "2027-01-01T22:26:36Z"
     },
     {
       "id": "ustr-colombia-framework-2026-12-16",
@@ -585,7 +585,7 @@
       },
       "feed": "curated",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z"
+      "verifiedAt": "2027-01-01T22:26:36Z"
     },
     {
       "id": "fr-2026-25558",
@@ -608,7 +608,7 @@
       },
       "feed": "curated",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z"
+      "verifiedAt": "2027-01-01T22:26:36Z"
     },
     {
       "id": "ustr-2f87bcdb2f2919cf4d29",
@@ -671,7 +671,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-16/pdf/2026-25552.pdf",
       "reference": "2026-25552",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -687,7 +687,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24559.pdf",
       "reference": "2026-24559",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -703,7 +703,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24558.pdf",
       "reference": "2026-24558",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -719,7 +719,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24555.pdf",
       "reference": "2026-24555",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -735,7 +735,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24554.pdf",
       "reference": "2026-24554",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -751,7 +751,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24551.pdf",
       "reference": "2026-24551",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -767,7 +767,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24550.pdf",
       "reference": "2026-24550",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -783,7 +783,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24549.pdf",
       "reference": "2026-24549",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -799,7 +799,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24548.pdf",
       "reference": "2026-24548",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -815,7 +815,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24547.pdf",
       "reference": "2026-24547",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -831,7 +831,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24546.pdf",
       "reference": "2026-24546",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -847,7 +847,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24545.pdf",
       "reference": "2026-24545",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -863,7 +863,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24544.pdf",
       "reference": "2026-24544",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -879,7 +879,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24543.pdf",
       "reference": "2026-24543",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -895,7 +895,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24542.pdf",
       "reference": "2026-24542",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -911,7 +911,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-30/pdf/2026-24231.pdf",
       "reference": "2026-24231",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -927,7 +927,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-31/pdf/2026-26658.pdf",
       "reference": "2026-26658",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -943,7 +943,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-31/pdf/2026-26590.pdf",
       "reference": "2026-26590",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -959,7 +959,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26505.pdf",
       "reference": "2026-26505",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -975,7 +975,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26501.pdf",
       "reference": "2026-26501",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -991,7 +991,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26500.pdf",
       "reference": "2026-26500",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -1007,7 +1007,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26498.pdf",
       "reference": "2026-26498",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -1023,7 +1023,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26497.pdf",
       "reference": "2026-26497",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -1039,7 +1039,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/pdf/2026-26374.pdf",
       "reference": "2026-26374",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -1055,7 +1055,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-29/pdf/2026-26373.pdf",
       "reference": "2026-26373",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -1071,7 +1071,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-28/pdf/2026-26352.pdf",
       "reference": "2026-26352",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -1087,7 +1087,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-23/pdf/2026-26207.pdf",
       "reference": "2026-26207",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     },
     {
@@ -1103,7 +1103,7 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-23/pdf/2026-26101.pdf",
       "reference": "2026-26101",
       "verification": "automated",
-      "verifiedAt": "2027-01-01T13:10:24Z",
+      "verifiedAt": "2027-01-01T22:26:36Z",
       "feed": "federal-register"
     }
   ]
